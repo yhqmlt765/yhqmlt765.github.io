@@ -1,5 +1,5 @@
 {
- "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/CineYore/tvbox/main/spider.jar;md5;e41021866935b5c2ec5279c15017da1f",
+ "spider": "./jar/spider.jar;md5;e41021866935b5c2ec5279c15017da1f",
  "logo": "https://q1.qlogo.cn/g?b=qq&nk=1838555724&s=640",
  "sites": [
   {

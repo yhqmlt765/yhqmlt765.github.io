@@ -23,7 +23,7 @@
 {"url":"http://我不是.摸鱼儿.top","name":"⑮【摸鱼儿影视】"},
 {"url":"http://8.138.7.223/tv.txt","name":"⑰【榴芒电视】"},
 {"url":"https://yhqmlt765.github.io/聚合源261012.json","name":"【聚合源】"},
-{"url":"https://gitee.com/LG_Pro/config/raw/master/聚合/api.json","name":"【聚合源网络】"},
+{"url":"http://lg.cmvip.cn/output/api.json","name":"【龙哥网络】"},
 {"url":"http://www.饭太硬.art/tv","name":"②【饭太硬影视】"},
 {"url":"http://www.ok影视.com","name":"【OK影视】"},
 {"url":"https://raw.liucn.cc/box/m.json","name":"【OK影视2】"},

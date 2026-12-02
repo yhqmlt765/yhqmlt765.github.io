@@ -4,7 +4,7 @@
  "sites": [
   {
    "key": "cy_douban_search",
-   "name": "初忆┃豆瓣搜索",
+   "name": "装宽带找15657676711┃豆瓣搜索",
    "type": 3,
    "api": "csp_DoubanSearch",
    "group": "预告",
@@ -686,7 +686,57 @@
       "quickSearch": 1,
       "filterable": 1
     },
-
+{
+      "key": "cy_瓜子",
+      "name": "里黄┃瓜子影视",
+      "type": 3,
+      "api": "./py/瓜子.py",
+      "group": "播放",
+      "searchable": 1,
+      "quickSearch": 1,
+"jar": "./jar/xfspider.jar",
+           
+         },
+{
+      "key": "cy_咕噜",
+      "name": "里黄┃咕噜影视",
+      "type": 3,
+      "api": "./py/咕噜.py",
+      "group": "播放",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+{
+      "key": "cy_九合一版",
+      "name": "里黄┃九合一版",
+      "type": 3,
+      "api": "./py/九合一版.py",
+      "group": "播放",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+{
+      "key": "cy_初见影视",
+      "name": "里黄┃初见影视",
+      "type": 3,
+      "api": "./py/初见影视.py",
+      "group": "播放",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+{
+      "key": "cy_豆采集",
+      "name": "里黄┃豆采集",
+      "type": 3,
+      "api": "./py/各种豆采集.py",
+      "group": "播放",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
 {
       "key": "cy_爱奇艺",
       "name": "里黄┃爱奇艺",
@@ -729,6 +779,12 @@
   }
  ],
  "lives": [
+ {
+   "name": "今日直播",
+   "type": "0",
+   "pass": true,
+   "url": "./ltzj.txt"
+  },
   {
    "name": "直播1",
    "type": "0",

@@ -691,11 +691,10 @@
       "name": "里黄┃瓜子影视",
       "type": 3,
       "api": "./py/瓜子.py",
-      "group": "播放",
+"group": "播放",
       "searchable": 1,
       "quickSearch": 1,
-"jar": "./jar/xfspider.jar",
-           
+      "filterable": 1   
          },
 {
       "key": "cy_咕噜",

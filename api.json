@@ -4,7 +4,7 @@
   "sites": [
     {
       "key": "cy_douban_search",
-      "name": "初忆┃豆瓣搜索",
+      "name": "装宽带找15657676711┃初忆",
       "type": 3,
       "api": "csp_DoubanSearch",
       "group": "预告",
@@ -750,12 +750,49 @@
       "key": "cy_kafei",
       "name": "初忆┃咖啡体育",
       "type": 3,
-      "api": "https://gitee.com/cycod/tvbox/raw/master/kfty.py",
+      "api": "./py/kfty.py",
       "group": "直播",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
     },
+{
+            "key": "咖啡",
+            "name": "⚽咖啡丨体育直播",
+            "type": 3,
+"jar": "./jar/wmz.jar",
+            "api": "csp_SportsKafei",
+            "style": {
+                "type": "rect",
+                "ratio": 1.0009
+            }
+        },
+        {
+            "key": "飞球体育",
+            "name": "⚽飞球丨体育直播",
+            "type": 3,
+"jar": "./jar/wmz.jar",
+            "api": "csp_SportsFeiqiu",
+            "searchable": 0,
+            "quickSearch": 0,
+            "changeable": 0,
+            "style": {
+                "type": "list"
+            }
+        },
+        {
+            "key": "瓜子体育",
+            "name": "⚽瓜子丨体育直播",
+            "type": 3,
+"jar": "./jar/wmz.jar",
+            "api": "csp_SportsGuazi",
+            "searchable": 0,
+            "quickSearch": 0,
+            "changeable": 0,
+            "style": {
+                "type": "list"
+            }
+        },
 {
       "key": "cy_ss1",
       "name": "里黄┃试试yt1",
@@ -918,15 +955,23 @@
       "filterable": 1
     },
 {
-      "key": "cy_山楂",
-      "name": "里黄┃山楂",
+      "key": "cy_影探聚合",
+      "name": "里黄┃影探聚合",
       "type": 3,
-      "api": "./py/山楂修复.py",
+      "api": "./py/影探聚合_红果优化_优化版.py",
       "group": "播放",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
     },
+{
+            "key": "红果短剧",
+            "name": "红果丨短剧",
+            "type": 3,
+            "jar": "./jar/wmz.jar",
+            "api": "./py/hgtv.py",
+            "genre": "shortdrama"
+        },
 {
       "key": "cy_爱奇艺",
       "name": "里黄┃爱奇艺",
@@ -948,6 +993,25 @@
       "filterable": 1
     },
 {
+            "key": "哔哩合集",
+            "name": "🅱️哔哩｜资源合集",
+            "type": 3,
+            "api": "csp_Bili",
+            "searchable": 1,
+            "quickSearch": 0,
+            "filterable": 0,
+"jar": "./jar/wmz.jar",
+            "changeable": 0,
+            "style": {
+                "type": "rect",
+                "ratio": 1.433
+            },
+            "ext": {
+                "json": "./json/bili.json",
+                "cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
+            }
+        },
+{
       "key": "cy_央视频",
       "name": "里黄┃央视频",
       "type": 3,
@@ -961,7 +1025,7 @@
       "key": "cy_cctv",
       "name": "初忆┃央卫视频",
       "type": 3,
-      "api": "https://gitee.com/cycod/tvbox/raw/master/cctv.py",
+      "api": "./py/cctv.py",
       "group": "直播",
       "searchable": 1,
       "quickSearch": 1,

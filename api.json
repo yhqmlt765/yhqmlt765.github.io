@@ -53,6 +53,20 @@
             "api": "./py/hgtv.py",
             "genre": "shortdrama"
         },
+{
+            "key": "红果短剧2",
+            "name": "红果丨短剧2",
+            "type": 3,
+            "api": "./py/红果tv.py",
+            "genre": "shortdrama"
+        },
+{
+            "key": "红果短剧3",
+            "name": "红果丨短剧3",
+            "type": 3,
+            "api": "./py/红果短剧3.py",
+            "genre": "shortdrama"
+        },
         {
             "key": "移动",
             "name": "🌐移动丨4K免扫",
@@ -1083,6 +1097,33 @@
                 "json": "./json/bili.json",
                 "cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
             }
+        },
+{
+      "key": "哔哩合集2",
+      "name": "哔哩｜合集2",
+      "type": 3,
+      "api": "csp_Bili",
+      "jar": "./jar/bilispider.jar",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "style": {
+        "type": "rect",
+        "ratio": 1.597
+      },
+      "ext": {
+        "cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt",
+        "json": "./json/biliheji.json"
+      },
+      "timeout": 10
+    },
+{
+            "key": "喜马拉雅2",
+            "name": "喜马拉雅",
+            "type": 3,
+"jar": "./jar/xmly.jar",
+            "api": "./py/喜马拉雅.py",
+            "genre": "shortdrama"
         },
 {
       "key": "cy_央视频",

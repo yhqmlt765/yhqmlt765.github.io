@@ -430,13 +430,13 @@
             "name": "今日直播",
             "type": 0,
             "url": "./ltzj.txt",
-            "playerType": 2
+            "playerType": 2,"epg": "http://epg.51zmt.top:8000/e.xml"
         },
         {
             "name": "王子直播",
             "type": 0,
             "url": "http://wangziduoqing.cn/yuan/zb.txt",
-            "playerType": 2
+            "playerType": 2,"epg": "http://epg.51zmt.top:8000/e.xml"
         }
     ],
     "parses":[

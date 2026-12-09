@@ -33,7 +33,7 @@
 "quickSearch":1,
 "filterable":1
 },
-
+// https://gh-proxy.com/https://raw.githubusercontent.com/tushen6/James/refs/heads/main/py/hgtv.py
 {
 "key":"红果短剧",
 "name":"红果丨短剧",
@@ -42,6 +42,7 @@
 "api":"./py/hgtv.py",
 "genre":"shortdrama"
 },
+
 {
 "key":"红果短剧2",
 "name":"红果丨短剧2",
@@ -56,9 +57,10 @@
 "api":"./py/红果短剧3.py",
 "genre":"shortdrama"
 },
+// https://gitee.com/xiaobainiubi666/vip/raw/main/xsa/py/红果短剧.py
 {
 "key":"红果短剧4",
-"name":"红果丨短剧4",
+"name":"红果丨短剧（合集）",
 "type":3,
 "api":"./py/红果短剧2.py",
 "genre":"shortdrama"

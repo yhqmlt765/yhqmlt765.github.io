@@ -4,7 +4,7 @@
     "logo": "https://file.icve.com.cn/file_doc/945/35/EC508FBD046D33EC4832BB76B63B6C94.gif",
     "danmaku": "http://127.0.0.1:2525/danmu?name={name}&epid={episode}",
     "wallpaper": "http://127.0.0.1:9978/proxy?do=AowuWapper&mode=2",
-    "sites":[{"key":"豆瓣","name":"装宽带找15657676711 • 片单","type":3,"jar":"./jar/fty.jar","api":"csp_Douban","searchable":0},{"key":"配置中心","name":"配置 • 中心","type":3,"jar":"./jar/fty.jar","api":"csp_Config","searchable":0,"changeable":0,"indexs":0,"style":{"type":"rect","ratio":1.618}},{"key":"本地","name":"本地 • 视频","type":3,"jar":"./jar/fty.jar","api":"csp_LocalFile"},
+    "sites":[{"key":"豆瓣","name":"豆瓣 • 首页","type":3,"jar":"./jar/fty.jar","api":"csp_Douban","searchable":0},
  {
             "key": "柠檬",
             "name": "点我可换源",
@@ -15,52 +15,6 @@
             "ext": "7lj763gg402i7942503g839jg74h8h88highi40799jh6i6k454419l0l5184k0g549h0kg2i01i838i2h42g891lgg1"
         },
 {
-  "key": "热播2",
-  "name": "🐱2K秒播",
-  "type": 3,
-  "api": "csp_TianTian",
-  "searchable": 1,
-  "quickSearch": 1,
-  "filterable": 1,
-  "ext": "http://v.rbotv.cn",
-  "jar": "https://ncstatic.clewm.net/rsrc/2026/0503/03/8cae0cb59e77c72c20168a84f6570bcd.png"
-},
-{
-            "key": "WexAiYueYue",
-            "name": "💥闪电┃秒播💥",
-            "type": 3,
-"jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
-            "api": "csp_WexAiYueYueGuard",
-            "searchable": 1,
-            "quickSearch": 1,
-            "changeable": 0
-        },
-{
-            "key": "AppV7 | 大师兄",
-            "name": "💥师兄┃秒播💥",
-            "type": 3,
-            "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
-            "api": "csp_WexAppV7Guard",
-            "searchable": 1,
-            "changeable": 0,
-            "ext": {
-                "config": "AppV7Dsx",
-                "proxyImg": false
-            },
-            "timeout": 120
-        },
-{
-            "key": "WexAiBoBo",
-            "name": "🎇伯伯┃秒播🎇",
-            "type": 3,
-           "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
-            "api": "csp_WexAiBoBoGuard",
-            "searchable": 1,
-            "quickSearch": 1,
-            "changeable": 0
-        },
-       
-        {
             "name": "热播影视",
             "key": "Rbys",
             "type": 3,
@@ -267,6 +221,67 @@
             "changeable": 1,
             "ext": "Libvio"
         },
+// 自己添加
+{
+  "key": "热播2",
+  "name": "🐱2K秒播",
+  "type": 3,
+  "api": "csp_TianTian",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "ext": "http://v.rbotv.cn",
+  "jar": "https://ncstatic.clewm.net/rsrc/2026/0503/03/8cae0cb59e77c72c20168a84f6570bcd.png"
+},
+{
+            "key": "WexAiYueYue",
+            "name": "💥闪电┃秒播💥",
+            "type": 3,
+"jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+            "api": "csp_WexAiYueYueGuard",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 0
+        },
+{
+            "key": "AppV7 | 大师兄",
+            "name": "💥师兄┃秒播💥",
+            "type": 3,
+            "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+            "api": "csp_WexAppV7Guard",
+            "searchable": 1,
+            "changeable": 0,
+            "ext": {
+                "config": "AppV7Dsx",
+                "proxyImg": false
+            },
+            "timeout": 120
+        },
+{
+            "key": "WexAiBoBo",
+            "name": "🎇伯伯┃秒播🎇",
+            "type": 3,
+           "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+            "api": "csp_WexAiBoBoGuard",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 0
+        },
+       
+        
+ {
+      "key": "金牌123",
+      "name": "里黄｜金牌影视",
+      "type": 3,
+      "api": "./js/金牌影院_20261107_195010.js"
+    },
+    {
+      "key": "路漫漫",
+      "name": "里黄｜路漫漫",
+      "type": 3,
+      "api": "./js/路漫漫.js",
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/路漫漫.png"
+    },
 {
             "key": "ManJuAiHongGuo",
             "name": "🍉漫短┃小红🍉",

@@ -1,0 +1,516 @@
+// http://wangziduoqing.cn/yuan/vip.json
+{
+    "spider": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960",
+    "logo": "https://file.icve.com.cn/file_doc/945/35/EC508FBD046D33EC4832BB76B63B6C94.gif",
+    "danmaku": "http://127.0.0.1:2525/danmu?name={name}&epid={episode}",
+    "wallpaper": "http://127.0.0.1:9978/proxy?do=AowuWapper&mode=2",
+    "sites":[{"key":"豆瓣","name":"装宽带找15657676711 • 片单","type":3,"jar":"./jar/fty.jar","api":"csp_Douban","searchable":0},{"key":"配置中心","name":"配置 • 中心","type":3,"jar":"./jar/fty.jar","api":"csp_Config","searchable":0,"changeable":0,"indexs":0,"style":{"type":"rect","ratio":1.618}},{"key":"本地","name":"本地 • 视频","type":3,"jar":"./jar/fty.jar","api":"csp_LocalFile"},
+ {
+            "key": "柠檬",
+            "name": "点我可换源",
+            "type": 3,
+            "api": "csp_Nmvod",
+            "playerType": 2,
+            "jar": "https://ncstatic.clewm.net/rsrc/2025/0725/20/318ccef14687421637f5aa0ba1021e33.png;md5;939FFBC2941A28CA533F2653FA4B449E",
+            "ext": "7lj763gg402i7942503g839jg74h8h88highi40799jh6i6k454419l0l5184k0g549h0kg2i01i838i2h42g891lgg1"
+        },
+{
+  "key": "热播2",
+  "name": "🐱2K秒播",
+  "type": 3,
+  "api": "csp_TianTian",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 1,
+  "ext": "http://v.rbotv.cn",
+  "jar": "https://ncstatic.clewm.net/rsrc/2026/0503/03/8cae0cb59e77c72c20168a84f6570bcd.png"
+},
+{
+            "key": "WexAiYueYue",
+            "name": "💥闪电┃秒播💥",
+            "type": 3,
+"jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+            "api": "csp_WexAiYueYueGuard",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 0
+        },
+{
+            "key": "AppV7 | 大师兄",
+            "name": "💥师兄┃秒播💥",
+            "type": 3,
+            "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+            "api": "csp_WexAppV7Guard",
+            "searchable": 1,
+            "changeable": 0,
+            "ext": {
+                "config": "AppV7Dsx",
+                "proxyImg": false
+            },
+            "timeout": 120
+        },
+{
+            "key": "WexAiBoBo",
+            "name": "🎇伯伯┃秒播🎇",
+            "type": 3,
+           "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+            "api": "csp_WexAiBoBoGuard",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 0
+        },
+       
+        {
+            "name": "热播影视",
+            "key": "Rbys",
+            "type": 3,
+            "api": "csp_RbysAmns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "Rbys"
+        },
+        {
+            "name": "橘汁影视",
+            "key": "Juzhi",
+            "type": 3,
+            "api": "csp_JuzhiAmns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "Juzhi"
+        },
+        {
+            "name": "热播影视",
+            "key": "Rbys",
+            "type": 3,
+            "api": "csp_RbysAmns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "Rbys"
+        },
+        {
+            "name": "杜北影视",
+            "key": "Dubk",
+            "type": 3,
+            "api": "csp_DubkAmns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "Dubk"
+        },
+        {
+            "name": "韩剧影视",
+            "key": "Hxq",
+            "type": 3,
+            "api": "csp_HxqAmns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1
+        },
+        {
+            "name": "瓜子影视",
+            "key": "Guazi",
+            "type": 3,
+            "api": "csp_GuaziAmns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "Guazi"
+        },
+        {
+            "name": "金牌影视",
+            "key": "JinPai",
+            "type": 3,
+            "api": "csp_JinPaiAmns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1
+        },
+        {
+            "name": "秋天影视",
+            "key": "NewGrV2",
+            "type": 3,
+            "api": "csp_NewGrV2Amns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "NewGrV2"
+        },
+        {
+            "name": "大师兄影视",
+            "key": "AppV7Dsx",
+            "type": 3,
+            "api": "csp_AppV7Amns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "AppV7Dsx"
+        },
+        {
+            "name": "爱看采集",
+            "key": "AiBot",
+            "type": 3,
+            "api": "csp_AiBotAmns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1
+        },
+        {
+            "name": "星舰影视",
+            "key": "AppV7Fz",
+            "type": 3,
+            "api": "csp_AppV7Amns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "AppV7Fz"
+        },
+        {
+            "name": "野狼影视",
+            "key": "AppV7Xy",
+            "type": 3,
+            "api": "csp_AppV7Amns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "AppV7Xy"
+        },
+        {
+            "name": "锦绣影视",
+            "key": "AppV7Zjdr",
+            "type": 3,
+            "api": "csp_AppV7Amns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "AppV7Zjdr"
+        },
+        {
+            "name": "珍珠影视",
+            "key": "AppV7Xyz",
+            "type": 3,
+            "api": "csp_AppV7Amns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "AppV7Xyz"
+        },
+        {
+            "name": "如梦影视",
+            "key": "AppV7Xnm",
+            "type": 3,
+            "api": "csp_AppV7Amns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "AppV7Xnm"
+        },
+        {
+            "name": "蓝天影视",
+            "key": "AppV7Mtq",
+            "type": 3,
+            "api": "csp_AppV7Amns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "AppV7Mtq"
+        },
+        {
+            "name": "未来影视",
+            "key": "AppV7Llq",
+            "type": 3,
+            "api": "csp_AppV7Amns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "AppV7Llq"
+        },
+        {
+            "name": "衔石影视",
+            "key": "AppV7Xsz",
+            "type": 3,
+            "api": "csp_AppV7Amns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "AppV7Xsz"
+        },
+        {
+            "name": "星海影视",
+            "key": "AppV7Xhr",
+            "type": 3,
+            "api": "csp_AppV7Amns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "AppV7Xhr"
+        },
+        {
+            "name": "厂长影视",
+            "key": "Czzy",
+            "type": 3,
+            "api": "csp_CzzyAmns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "Czzy"
+        },
+        {
+            "name": "LBV影视",
+            "key": "Libvio",
+            "type": 3,
+            "api": "csp_LibvioAmns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "Libvio"
+        },
+{
+            "key": "ManJuAiHongGuo",
+            "name": "🍉漫短┃小红🍉",
+            "type": 3,
+            "类型": "短剧",
+          "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+            "api": "csp_ManJuAiHongGuoGuard",
+            "searchable": 1,
+            "changeable": 0
+        }, {
+            "key": "ManJuAiHuoLong",
+            "name": "🍉漫剧┃小龙🍉",
+            "type": 3,
+            "类型": "短剧",
+          "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+            "api": "csp_ManJuAiHuoLongGuard",
+            "searchable": 1,
+            "changeable": 0
+        }, {
+            "key": "ManJuAiQiMao",
+            "name": "🍉漫剧┃小猫🍉",
+            "type": 3,
+            "类型": "短剧",
+          "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+            "api": "csp_ManJuAiQiMaoGuard",
+            "searchable": 1,
+            "changeable": 0
+        }, {
+            "key": "ManJuAiXiFan",
+            "name": "🍉漫短┃小喜🍉",
+            "type": 3,
+            "类型": "短剧",
+          "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+            "api": "csp_ManJuAiXiFanGuard",
+            "searchable": 1,
+            "changeable": 0
+        }, {
+            "key": "ManJuAiHeMa",
+            "name": "🍉漫短┃小马🍉",
+            "type": 3,
+            "类型": "短剧",
+          "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+            "api": "csp_ManJuAiHeMaGuard",
+            "searchable": 1,
+            "changeable": 0
+        }, {
+            "key": "DuanJuAiHaoKan",
+            "name": "🍉短剧┃好看🍉",
+            "type": 3,
+            "类型": "短剧",
+          "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+            "api": "csp_DuanJuAiHaoKanGuard",
+            "searchable": 1,
+            "changeable": 0
+        }, {
+            "key": "DuanJuAiQiMiao",
+            "name": "🍉短剧┃小猫🍉",
+            "type": 3,
+            "类型": "短剧",
+          "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+            "api": "csp_DuanJuAiQiMiaoGuard",
+            "searchable": 1,
+            "changeable": 0
+        }, {
+            "key": "DuanJuAiXingYa",
+            "name": "🍉短剧┃星星🍉",
+            "type": 3,
+            "类型": "短剧",
+          "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+            "api": "csp_DuanJuAiXingYaGuard",
+            "searchable": 1,
+            "changeable": 0
+        }, {
+            "key": "DuanJuAiWeiGuan",
+            "name": "🍉短剧┃小薇🍉",
+            "type": 3,
+            "类型": "短剧",
+          "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+            "api": "csp_DuanJuAiWeiGuanGuard",
+            "searchable": 1,
+            "changeable": 0
+        },
+        {
+            "name": "王子短剧",
+            "key": "HHkk",
+            "type": 3,
+            "api": "csp_HHkkAmns",
+            "searchable": 0,
+            "quickSearch": 0,
+            "changeable": 1,
+            "genre": "shortdrama"
+        },
+        {
+            "name": "盒马短剧",
+            "key": "Hema",
+            "type": 3,
+            "api": "csp_HemaAmns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "genre": "shortdrama"
+        },
+        {
+            "name": "拜拜短剧",
+            "key": "Bddj",
+            "type": 3,
+            "api": "csp_BddjAmns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "genre": "shortdrama"
+        },
+        {
+            "name": "围观短剧",
+            "key": "Wgdj",
+            "type": 3,
+            "api": "csp_WgdjAmns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "genre": "shortdrama"
+        },
+        {
+            "name": "喵喵短剧",
+            "key": "Qmdj",
+            "type": 3,
+            "api": "csp_QmdjAmns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "genre": "shortdrama"
+        },
+        {
+            "name": "星星短剧",
+            "key": "Xydj",
+            "type": 3,
+            "api": "csp_XydjAmns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "genre": "shortdrama"
+        }
+    ],
+    "lives":[
+  {
+            "name": "今日直播",
+            "type": 0,
+            "url": "./ltzj.txt",
+            "playerType": 2
+        },
+        {
+            "name": "王子直播",
+            "type": 0,
+            "url": "http://wangziduoqing.cn/yuan/zb.txt",
+            "playerType": 2
+        }
+    ],
+    "parses":[
+        {
+            "name": "王子",
+            "type": 0,
+            "url": "https://free.maccms.xyz?url="
+        },
+        {
+            "name": "真帅",
+            "type": 0,
+            "url": "https://jx.77flv.cc/?url="
+        }
+    ],
+    "doh":[
+        {
+            "name": "阿里",
+            "url": "https://dns.alidns.com/dns-query",
+            "ips":[
+                "223.5.5.5",
+                "223.6.6.6",
+                "2400:3200::1"
+            ]
+        },
+        {
+            "name": "腾讯",
+            "url": "https://doh.pub/dns-query",
+            "ips":[
+                "119.29.29.29",
+                "119.28.28.28",
+                "2402:4e00::"
+            ]
+        },
+        {
+            "name": "360",
+            "url": "https://doh.360.cn/dns-query",
+            "ips":[
+                "101.226.4.6",
+                "218.30.118.6"
+            ]
+        },
+        {
+            "name": "Cloudflare",
+            "url": "https://cloudflare-dns.com/dns-query",
+            "ips":[
+                "1.1.1.1",
+                "1.0.0.1",
+                "2606:4700:4700::1111",
+                "2606:4700:4700::1001"
+            ]
+        },
+        {
+            "name": "Google",
+            "url": "https://dns.google/dns-query",
+            "ips":[
+                "8.8.8.8",
+                "8.8.4.4"
+            ]
+        }
+    ],
+    "rules":[
+        {
+            "name": "cl",
+            "hosts":[
+                "magnet"
+            ],
+            "regex":[
+                "最 新",
+                "直 播",
+                "更 新"
+            ]
+        },
+        {
+            "name": "火山嗅探",
+            "hosts":[
+                "huoshan.com"
+            ],
+            "regex":[
+                "item_id="
+            ]
+        },
+        {
+            "name": "抖音嗅探",
+            "hosts":[
+                "douyin.com"
+            ],
+            "regex":[
+                "is_play_url="
+            ]
+        }
+    ]
+}

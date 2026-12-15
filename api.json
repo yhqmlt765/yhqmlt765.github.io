@@ -1365,6 +1365,7 @@
 
 {"key":"喜马拉雅2","name":"🍊喜马拉雅","type":3,"jar":"./jar/xmly.jar","api":"https://ghfast.top/https://raw.githubusercontent.com/daiweicuhn521/waynfifdwj/refs/heads/main/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85.py","genre":"shortdrama"},
 
+{"key":"墨澜音乐","name":"🍊墨澜音乐","type":3,"api":"./py/墨澜音乐.py","genre":"shortdrama"},
 {"key":"汽水音乐","name":"🍊汽水音乐","type":3,"api":"https://ghfast.top/https://raw.githubusercontent.com/daiweicuhn521/waynfifdwj/refs/heads/main/%E6%B1%BD%E6%B0%B4%E9%9F%B3%E4%B9%90.py","genre":"shortdrama"},
 {"key":"可可影视","name":"🍊里黄┃可可影视","type":3,"api":"https://wp.kayyw.com/f/77NWsl/可可影视.py","searchable":1,"quickSearch":1,"filterable":0},
 {"key":"migu","name":"🍊里黄┃咪咕视频","type":3,"api":"./py/migu.py","searchable":1,"quickSearch":1,"filterable":0},

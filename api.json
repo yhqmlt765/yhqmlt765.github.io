@@ -1392,6 +1392,14 @@
 "epg":"https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz,http://epg.51zmt.top:8000/e.xml,https://gitee.com/taksssss/tv/raw/main/epg/epgpw_tw.xml.gz",
 "logo":"https://gitee.com/mytv-android/myTVlogo/raw/main/img/{name}.png",
 "ua":"okhttp/3.15,AptvPlayer/1.4.1,Mozilla/5.0"},
+{
+            "name": "王子直播",
+            "type": 0,
+            "url": "http://wangziduoqing.cn/yuan/zb.txt",
+            "playerType": 2,"epg": "http://epg.51zmt.top:8000/e.xml"
+        },
+{"name": "咪咕TV直播","type": 1,"url": "http://www.52top.com.cn:678/downloads/migu.txt"},
+{"name": "咕噜直播","type": 1,"url": "https://dl.kstore.dev/download/14851/gulu_live.m3u"},
 {"name":"🍊直播1",
 "type":"0","pass":true,
 "url":"http://1.94.31.214/live/live9/dgtv.txt",

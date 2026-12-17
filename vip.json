@@ -459,7 +459,9 @@
             "url": "http://wangziduoqing.cn/yuan/zb.txt",
             "playerType": 2,"epg": "http://epg.51zmt.top:8000/e.xml"
         },
+
 {"name": "咪咕TV直播","type": 1,"url": "http://www.52top.com.cn:678/downloads/migu.txt"},
+{"name": "咕噜直播","type": 1,"url": "https://dl.kstore.dev/download/14851/gulu_live.m3u"},
 {"name":"直播1","type":"0","pass":true,"url":"http://1.94.31.214/live/live9/dgtv.txt","epg":"http://epg.51zmt.top:8000/e.xml"},
 {"name":"直播2","type":"0","pass":true,"url":"https://raw.giteeusercontent.com/kent110/tv/raw/master/%E4%B8%8A%E6%B5%B7%E7%94%B5%E4%BF%A1.txt","epg":"http://epg.51zmt.top:8000/e.xml"},
 {"name":"直播3","type":"0","pass":true,"url":"https://16268.kstore.space/ylyq.txt","epg":"http://epg.51zmt.top:8000/e.xml"},

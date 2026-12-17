@@ -182,6 +182,14 @@
 {"key":"高中教育","name":"📚高中┃课堂","type":3,"jar":"./jar/fty2.jar","api":"csp_BiliGuard","style":{"type":"rect","ratio":1.597},"searchable":0,"quickSearch":0,"changeable":0,"ext":{"json":"https://nos.netease.com/ysf/c66a4b5356141c49fd45ec51568017b4.txt"}}
 ],
 "lives":[{"name":"🍊今日直播","type":"0","pass":true,"url":"./ltzj.txt","epg":"https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz,http://epg.51zmt.top:8000/e.xml,https://gitee.com/taksssss/tv/raw/main/epg/epgpw_tw.xml.gz","logo":"https://gitee.com/mytv-android/myTVlogo/raw/main/img/{name}.png","ua":"okhttp/3.15,AptvPlayer/1.4.1,Mozilla/5.0"},
+ {
+            "name": "王子直播",
+            "type": 0,
+            "url": "http://wangziduoqing.cn/yuan/zb.txt",
+            "playerType": 2,"epg": "http://epg.51zmt.top:8000/e.xml"
+        },
+{"name": "咪咕TV直播","type": 1,"url": "http://www.52top.com.cn:678/downloads/migu.txt"},
+{"name": "咕噜直播","type": 1,"url": "https://dl.kstore.dev/download/14851/gulu_live.m3u"},
 {"name":"🍊直播1","type":"0","pass":true,"url":"http://1.94.31.214/live/live9/dgtv.txt","epg":"https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz,http://epg.51zmt.top:8000/e.xml,https://gitee.com/taksssss/tv/raw/main/epg/epgpw_tw.xml.gz","logo":"https://gitee.com/mytv-android/myTVlogo/raw/main/img/{name}.png","ua":"okhttp/3.15,AptvPlayer/1.4.1,Mozilla/5.0"},
 {"name":"🍊直播2","type":"0","pass":true,"url":"https://raw.giteeusercontent.com/kent110/tv/raw/master/%E4%B8%8A%E6%B5%B7%E7%94%B5%E4%BF%A1.txt","epg":"https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz,http://epg.51zmt.top:8000/e.xml,https://gitee.com/taksssss/tv/raw/main/epg/epgpw_tw.xml.gz","logo":"https://gitee.com/mytv-android/myTVlogo/raw/main/img/{name}.png","ua":"okhttp/3.15,AptvPlayer/1.4.1,Mozilla/5.0"},
 {"name":"🍊直播3","type":"0","pass":true,"url":"https://16268.kstore.space/ylyq.txt","epg":"https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz,http://epg.51zmt.top:8000/e.xml,https://gitee.com/taksssss/tv/raw/main/epg/epgpw_tw.xml.gz","logo":"https://gitee.com/mytv-android/myTVlogo/raw/main/img/{name}.png","ua":"okhttp/3.15,AptvPlayer/1.4.1,Mozilla/5.0"},

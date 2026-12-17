@@ -1364,9 +1364,9 @@
 {"key":"苹果","name":"🍊苹果•APP","type":3,"jar":"./jar/app.jar","api":"csp_AppDrama","searchable":1,"quickSearch":1,"filterable":1,"ext":{"appName":"小苹果","publicKey":"MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB","dataKey":"S0VNDTJHOFHHCNMRAW5IV2TOS2PBPQ==","dataIv":"OC1A06E197EF10CF3F6058CA7A803B5E","pkg":"com.juechufsh.android.xpg1","host":"","site":"https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt","version":"1.0.0.3","decrypt":"1"}},
 
 {"key":"喜马拉雅2","name":"🍊喜马拉雅","type":3,"jar":"./jar/xmly.jar","api":"https://ghfast.top/https://raw.githubusercontent.com/daiweicuhn521/waynfifdwj/refs/heads/main/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85.py","genre":"shortdrama"},
-
-{"key":"墨澜音乐","name":"🍊墨澜音乐","type":3,"api":"./py/墨澜音乐.py","genre":"shortdrama"},
-{"key":"汽水音乐","name":"🍊汽水音乐","type":3,"api":"https://ghfast.top/https://raw.githubusercontent.com/daiweicuhn521/waynfifdwj/refs/heads/main/%E6%B1%BD%E6%B0%B4%E9%9F%B3%E4%B9%90.py","genre":"shortdrama"},
+{"key": "爱听音乐","name": "🍊爱听 • 音乐","type": 3,"searchable": 0,"quickSearch": 0,"changeable": 0,"api": "https://gitee.com/xiaobainiubi666/vip/raw/main/xsa/py/爱听音乐.py"},
+{"key":"墨澜音乐","name":"🍊墨澜• 音乐","type":3,"api":"./py/墨澜音乐.py","genre":"shortdrama"},
+{"key":"汽水音乐","name":"🍊汽水• 音乐","type":3,"api":"https://ghfast.top/https://raw.githubusercontent.com/daiweicuhn521/waynfifdwj/refs/heads/main/%E6%B1%BD%E6%B0%B4%E9%9F%B3%E4%B9%90.py","genre":"shortdrama"},
 {"key":"可可影视","name":"🍊里黄┃可可影视","type":3,"api":"https://wp.kayyw.com/f/77NWsl/可可影视.py","searchable":1,"quickSearch":1,"filterable":0},
 {"key":"migu","name":"🍊里黄┃咪咕视频","type":3,"api":"./py/migu.py","searchable":1,"quickSearch":1,"filterable":0},
 {"key":"hstv","name":"🍊里黄┃华数TV","type":3,"api":"./py/华数TV.py","ext":"","category":"综合","searchable":1},

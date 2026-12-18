@@ -4,7 +4,7 @@
     "logo": "https://file.icve.com.cn/file_doc/945/35/EC508FBD046D33EC4832BB76B63B6C94.gif",
     "danmaku": "http://127.0.0.1:2525/danmu?name={name}&epid={episode}",
     "wallpaper": "http://127.0.0.1:9978/proxy?do=AowuWapper&mode=2",
-    "sites":[{"key":"豆瓣","name":"豆瓣 • 首页","type":3,"jar":"https://aly2.tuchuangyun.top/autoupload/g1b6f/20261208/W0ti/0X0/12081746.png","api":"csp_Douban","searchable":0},
+    "sites":[{"key": "豆瓣",            "name": "豆瓣 • 首页",            "type": 3,  "jar":"./jar/fty.jar",          "api": "csp_Douban",            "searchable": 0},
  {
             "key": "柠檬",
             "name": "点我可换源",

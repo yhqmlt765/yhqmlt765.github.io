@@ -1,18 +1,18 @@
-//初忆本地包
 {
-"spider":"https://www.gitlink.org.cn/attachments/entries/get_file?download_url=https://www.gitlink.org.cn/api/cykj/cy/raw/spider.jar?ref=master;md5;94bd471182fa33c451964caec9e89b30",
-"logo":"https://q1.qlogo.cn/g?b=qq&nk=1838555724&s=640",
-"sites":[
-{
-"key":"cy_douban_search",
-"name":"装宽带找15657676711┃片单",
-"type":3,
-"api":"csp_DoubanSearch",
-"group":"预告",
-"searchable":0,
-"quickSearch":0,
-"filterable":1
-},
+  "spider": "https://www.gitlink.org.cn/attachments/entries/get_file?download_url=https://www.gitlink.org.cn/api/cykj/cy/raw/spider.jar?ref=master;md5;a416f5fa9fcf6ec8156ce7624bd096cf",
+  "wallpaper": "https://t.alcy.cc/pc",
+  "logo": "https://q1.qlogo.cn/g?b=qq&nk=1838555724&s=640",
+  "sites": [
+    {
+      "key": "cy_douban_search",
+      "name": "初忆┃豆瓣搜索",
+      "type": 3,
+      "api": "csp_DoubanSearch",
+      "group": "预告",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1
+    },
     {
       "key": "cy_douban",
       "name": "初忆┃豆瓣荐片",
@@ -654,6 +654,16 @@
       "filterable": 1
     },
     {
+      "key": "cy_souju",
+      "name": "初忆┃搜剧AI",
+      "type": 3,
+      "api": "csp_SouJuAI",
+      "group": "影视",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
       "key": "cy_tegou",
       "name": "初忆┃特狗影视",
       "type": 3,
@@ -914,6 +924,7 @@
       "quickSearch": 1,
       "filterable": 1
     },
+   
 // 下面自己添加的
 
 //https://gh-proxy.com/https://raw.githubusercontent.com/tushen6/James/refs/heads/main/py/hgtv.py
@@ -1101,7 +1112,6 @@
 "key":"小小苹果",
 "name":"🍊小苹果丨蓝光秒播",
 "type":3,
-"jar":"./jar/wmz.jar",
 "api":"https://gh-proxy.com/https://raw.githubusercontent.com/tushen6/James/refs/heads/main/py/小苹果APP.py",
 "searchable":1,
 "quickSearch":1,
@@ -1159,7 +1169,6 @@
 "key":"gulu",
 "name":"🍊咕噜丨蓝光秒播",
 "type":3,
-"jar":"./jar/wmz.jar",
 "api":"https://gh-proxy.com/https://raw.githubusercontent.com/tushen6/James/main/py/咕噜咕噜.py",
 "searchable":1,
 "changeable":1,
@@ -1384,8 +1393,8 @@
 {"key":"cy_about","name":"初忆┃关于","type":3,"api":"csp_About","group":"关于","searchable":0,"quickSearch":0,"filterable":0,"ext":{"api_version":"v167"}},
 {"key":"高中教育","name":"📚高中┃课堂","type":3,"jar":"./jar/fty2.jar","api":"csp_BiliGuard","style":{"type":"rect","ratio":1.597},"searchable":0,"quickSearch":0,"changeable":0,"ext":{"json":"https://nos.netease.com/ysf/c66a4b5356141c49fd45ec51568017b4.txt"}}
 ],
-"lives":[
-{"name":"🍊今日直播",
+  "lives": [
+    {"name":"🍊今日直播",
 "type":"0",
 "pass":true,
 "url":"./ltzj.txt",
@@ -1400,56 +1409,17 @@
         },
 {"name": "咪咕TV直播","type": 1,"url": "http://www.52top.com.cn:678/downloads/migu.txt"},
 {"name": "咕噜直播","type": 1,"url": "https://dl.kstore.dev/download/14851/gulu_live.m3u"},
-{"name":"🍊直播1",
+{"name":"🍊初忆直播1",
 "type":"0","pass":true,
-"url":"http://1.94.31.214/live/live9/dgtv.txt",
-"epg":"https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz,http://epg.51zmt.top:8000/e.xml,https://gitee.com/taksssss/tv/raw/main/epg/epgpw_tw.xml.gz",
-"logo":"https://gitee.com/mytv-android/myTVlogo/raw/main/img/{name}.png",
-"ua":"okhttp/3.15,AptvPlayer/1.4.1,Mozilla/5.0"},
-{"name":"🍊直播2",
-"type":"0",
-"pass":true,
-"url":"https://raw.giteeusercontent.com/kent110/tv/raw/master/%E4%B8%8A%E6%B5%B7%E7%94%B5%E4%BF%A1.txt",
-"epg":"https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz,http://epg.51zmt.top:8000/e.xml,https://gitee.com/taksssss/tv/raw/main/epg/epgpw_tw.xml.gz",
-"logo":"https://gitee.com/mytv-android/myTVlogo/raw/main/img/{name}.png",
-"ua":"okhttp/3.15,AptvPlayer/1.4.1,Mozilla/5.0"},
-{"name":"🍊直播3",
-"type":"0",
-"pass":true,
-"url":"https://16268.kstore.space/ylyq.txt","epg":"https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz,http://epg.51zmt.top:8000/e.xml,https://gitee.com/taksssss/tv/raw/main/epg/epgpw_tw.xml.gz",
-"logo":"https://gitee.com/mytv-android/myTVlogo/raw/main/img/{name}.png",
-"ua":"okhttp/3.15,AptvPlayer/1.4.1,Mozilla/5.0"},
-{"name":"🍊直播4",
-"type":"0",
-"pass":true,
-"url":"http://xiang.hyperphp.com/quan.txt","epg":"https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz,http://epg.51zmt.top:8000/e.xml,https://gitee.com/taksssss/tv/raw/main/epg/epgpw_tw.xml.gz",
-"logo":"https://gitee.com/mytv-android/myTVlogo/raw/main/img/{name}.png",
-"ua":"okhttp/3.15,AptvPlayer/1.4.1,Mozilla/5.0"},
-{"name":"🍊直播5",
-"type":"0",
-"pass":true,
-"url":"https://live.zbds.top/tv/iptv4.txt",
-"epg":"https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz,http://epg.51zmt.top:8000/e.xml,https://gitee.com/taksssss/tv/raw/main/epg/epgpw_tw.xml.gz",
-"logo":"https://gitee.com/mytv-android/myTVlogo/raw/main/img/{name}.png",
-"ua":"okhttp/3.15,AptvPlayer/1.4.1,Mozilla/5.0"},
-{"name":"直播6",
-"type":"0",
-"pass":true,
-"url":"https://gh-proxy.org/https://raw.githubusercontent.com/tianze889/dstvupn/refs/heads/main/tvupan.txt",
-"epg":"https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz,http://epg.51zmt.top:8000/e.xml,https://gitee.com/taksssss/tv/raw/main/epg/epgpw_tw.xml.gz",
-"logo":"https://gitee.com/mytv-android/myTVlogo/raw/main/img/{name}.png",
-"ua":"okhttp/3.15,AptvPlayer/1.4.1,Mozilla/5.0"},
-{"name":"🍊综合直播",
-"type":0,
-"pass":true,
-"playerType":2,
-"url":"http://193.123.86.190:14888/TV/iptv.php",
-"ua":"bingcha/1.1(mianfeifenxiang)"},
-{"name":"🍊易发TV直播",
-"type":1,
-"pass":true,
-"playerType":2,
-"url":"https://gh-proxy.org/https://raw.githubusercontent.com/fafa002/yf2025/refs/heads/main/yiyifafa.txt"},
+"url":"http://1.94.31.214/live/live9/dgtv.txt"},
+{"name":"🍊初忆直播2",
+"type":"0","pass":true,"url":"https://raw.giteeusercontent.com/kent110/tv/raw/master/%E4%B8%8A%E6%B5%B7%E7%94%B5%E4%BF%A1.txt"},
+{"name":"🍊初忆直播3","type":"0","pass":true,"url":"https://16268.kstore.space/ylyq.txt"},
+{"name":"🍊初忆直播4","type":"0","pass":true,"url":"http://xiang.hyperphp.com/quan.txt"},
+{"name":"🍊初忆直播5","type":"0","pass":true,"url":"https://live.zbds.top/tv/iptv4.txt"},
+{"name":"🍊初忆直播6","type":"0","pass":true,"url":"https://gh-proxy.org/https://raw.githubusercontent.com/tianze889/dstvupn/refs/heads/main/tvupan.txt"},
+{"name":"🍊综合直播","type":0,"pass":true,"playerType":2,"url":"http://193.123.86.190:14888/TV/iptv.php","ua":"bingcha/1.1(mianfeifenxiang)"},
+{"name":"🍊易发TV直播","type":1,"pass":true,"playerType":2,"url":"https://gh-proxy.org/https://raw.githubusercontent.com/fafa002/yf2025/refs/heads/main/yiyifafa.txt"},
 {"name":"🍊线路1",
 "type":0,
 "url":"http://iptv.ruyitv.cc/m3u/tv.txt",
@@ -1482,311 +1452,311 @@
 "type": 0,
 "url": "https://nos.netease.com/ysf/3d75a78a0fc7ede372c03598d6d10367.m3u",
 "playerType": 2}],
-"parses":[
-{
-"name":"4K解析",
-"type":"1",
-"url":"http://zhuimi.xn--v4q818bf34b.com/moyu/zhuimi?token=gKZXJs5f&url=",
-"ext":{
-"flag":[
-"qq",
-"腾讯",
-"qiyi",
-"爱奇艺",
-"奇异",
-"iqiyi",
-"youku",
-"优酷",
-"bilibili",
-"哔哩哔哩",
-"yk",
-"mgtv",
-"芒果"
-]
-}
-},
-{
-"name":"极速解析",
-"type":0,
-"url":"https://jx.xmflv.com/?url="
-},
-{
-"name":"备用解析",
-"type":0,
-"url":"https://jiexi.789jiexi.com/?url="
-}
-],
-"flags":[
-"youku",
-"qq",
-"iqiyi",
-"letv",
-"sohu",
-"tudou",
-"pptv",
-"mgtv",
-"wasu",
-"bilibili",
-"cntv",
-"xigua",
-"douyin"
-],
-"ijk":[
-{
-"group":"硬解码",
-"options":[
-{
-"category":4,
-"name":"mediacodec",
-"value":"1"
-},
-{
-"category":4,
-"name":"mediacodec-all-videos",
-"value":"0"
-},
-{
-"category":4,
-"name":"mediacodec-hevc",
-"value":"1"
-},
-{
-"category":4,
-"name":"mediacodec-auto-rotate",
-"value":"0"
-},
-{
-"category":4,
-"name":"mediacodec-handle-resolution-change",
-"value":"0"
-},
-{
-"category":4,
-"name":"mediacodec-sync",
-"value":"0"
-},
-{
-"category":4,
-"name":"start-on-prepared",
-"value":"1"
-},
-{
-"category":1,
-"name":"fflags",
-"value":"fastseek"
-},
-{
-"category":4,
-"name":"max-buffer-size",
-"value":"5242880"
-},
-{
-"category":4,
-"name":"packet-buffering",
-"value":"1"
-},
-{
-"category":4,
-"name":"reconnect",
-"value":"5"
-},
-{
-"category":4,
-"name":"framedrop",
-"value":"2"
-},
-{
-"category":2,
-"name":"skip_loop_filter",
-"value":"8"
-},
-{
-"category":2,
-"name":"skip_frame",
-"value":"0"
-},
-{
-"category":4,
-"name":"soundtouch",
-"value":"1"
-},
-{
-"category":4,
-"name":"sync-audio",
-"value":"1"
-},
-{
-"category":1,
-"name":"dns_cache_timeout",
-"value":"600000"
-},
-{
-"category":4,
-"name":"overlay-format",
-"value":"842225234"
-},
-{
-"category":4,
-"name":"enable-accurate-seek",
-"value":"0"
-},
-{
-"category":4,
-"name":"opensles",
-"value":"0"
-}
-]
-},
-{
-"group":"软解码",
-"options":[
-{
-"category":4,
-"name":"mediacodec",
-"value":"0"
-},
-{
-"category":4,
-"name":"mediacodec-hevc",
-"value":"1"
-},
-{
-"category":4,
-"name":"mediacodec-auto-rotate",
-"value":"0"
-},
-{
-"category":4,
-"name":"mediacodec-handle-resolution-change",
-"value":"0"
-},
-{
-"category":4,
-"name":"start-on-prepared",
-"value":"1"
-},
-{
-"category":1,
-"name":"fflags",
-"value":"fastseek"
-},
-{
-"category":4,
-"name":"max-buffer-size",
-"value":"5242880"
-},
-{
-"category":4,
-"name":"packet-buffering",
-"value":"1"
-},
-{
-"category":4,
-"name":"reconnect",
-"value":"5"
-},
-{
-"category":4,
-"name":"framedrop",
-"value":"2"
-},
-{
-"category":2,
-"name":"skip_loop_filter",
-"value":"16"
-},
-{
-"category":2,
-"name":"skip_frame",
-"value":"0"
-},
-{
-"category":4,
-"name":"soundtouch",
-"value":"1"
-},
-{
-"category":4,
-"name":"sync-audio",
-"value":"1"
-},
-{
-"category":1,
-"name":"dns_cache_timeout",
-"value":"600000"
-},
-{
-"category":4,
-"name":"overlay-format",
-"value":"842225234"
-},
-{
-"category":4,
-"name":"enable-accurate-seek",
-"value":"0"
-},
-{
-"category":4,
-"name":"opensles",
-"value":"0"
-}
-]
-}
-],
-"ads":[
-"mimg.0c1q0l.cn",
-"www.googletagmanager.com",
-"www.google-analytics.com",
-"mc.usihnbcq.cn",
-"mg.g1mm3d.cn",
-"mscs.svaeuzh.cn",
-"cnzz.hhttm.top",
-"tp.vinuxhome.com",
-"cnzz.mmstat.com",
-"www.baihuillq.com",
-"s23.cnzz.com",
-"z3.cnzz.com",
-"c.cnzz.com",
-"stj.v1vo.top",
-"z12.cnzz.com",
-"img.mosflower.cn",
-"tips.gamevvip.com",
-"ehwe.yhdtns.com",
-"xdn.cqqc3.com",
-"www.jixunkyy.cn",
-"sp.chemacid.cn",
-"hm.baidu.com",
-"s9.cnzz.com",
-"z6.cnzz.com",
-"um.cavuc.com",
-"mav.mavuz.com",
-"wofwk.aoidf3.com",
-"z5.cnzz.com",
-"xc.hubeijieshikj.cn",
-"tj.tianwenhu.com",
-"xg.gars57.cn",
-"k.jinxiuzhilv.com",
-"ppl.xunzhuo123.com",
-"xomk.jiangjunmh.top",
-"img.xunzhuo123.com",
-"z1.cnzz.com",
-"s13.cnzz.com",
-"xg.huataisangao.cn",
-"z7.cnzz.com",
-"z2.cnzz.com",
-"s96.cnzz.com",
-"q11.cnzz.com",
-"thy.dacedsfa.cn",
-"xg.whsbpw.cn",
-"s19.cnzz.com",
-"z8.cnzz.com",
-"s4.cnzz.com",
-"f5w.as12df.top",
-"www.92424.cn",
-"k.wudejia.com",
-"vivovip.mmszxc.top",
-"qiu.xixiqiu.com",
-"cdnjs.hnfenxun.com",
-"cms.qdwght.com"
-]
+  "parses": [
+    {
+      "name": "4K解析",
+      "type": "1",
+      "url": "http://zhuimi.xn--v4q818bf34b.com/moyu/zhuimi?token=gKZXJs5f&url=",
+      "ext": {
+        "flag": [
+          "qq",
+          "腾讯",
+          "qiyi",
+          "爱奇艺",
+          "奇异",
+          "iqiyi",
+          "youku",
+          "优酷",
+          "bilibili",
+          "哔哩哔哩",
+          "yk",
+          "mgtv",
+          "芒果"
+        ]
+      }
+    },
+    {
+      "name": "极速解析",
+      "type": 0,
+      "url": "https://jx.xmflv.com/?url="
+    },
+    {
+      "name": "备用解析",
+      "type": 0,
+      "url": "https://jiexi.789jiexi.com/?url="
+    }
+  ],
+  "flags": [
+    "youku",
+    "qq",
+    "iqiyi",
+    "letv",
+    "sohu",
+    "tudou",
+    "pptv",
+    "mgtv",
+    "wasu",
+    "bilibili",
+    "cntv",
+    "xigua",
+    "douyin"
+  ],
+  "ijk": [
+    {
+      "group": "硬解码",
+      "options": [
+        {
+          "category": 4,
+          "name": "mediacodec",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec-all-videos",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec-hevc",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec-auto-rotate",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec-handle-resolution-change",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec-sync",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "start-on-prepared",
+          "value": "1"
+        },
+        {
+          "category": 1,
+          "name": "fflags",
+          "value": "fastseek"
+        },
+        {
+          "category": 4,
+          "name": "max-buffer-size",
+          "value": "5242880"
+        },
+        {
+          "category": 4,
+          "name": "packet-buffering",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "reconnect",
+          "value": "5"
+        },
+        {
+          "category": 4,
+          "name": "framedrop",
+          "value": "2"
+        },
+        {
+          "category": 2,
+          "name": "skip_loop_filter",
+          "value": "8"
+        },
+        {
+          "category": 2,
+          "name": "skip_frame",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "soundtouch",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "sync-audio",
+          "value": "1"
+        },
+        {
+          "category": 1,
+          "name": "dns_cache_timeout",
+          "value": "600000"
+        },
+        {
+          "category": 4,
+          "name": "overlay-format",
+          "value": "842225234"
+        },
+        {
+          "category": 4,
+          "name": "enable-accurate-seek",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "opensles",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "group": "软解码",
+      "options": [
+        {
+          "category": 4,
+          "name": "mediacodec",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec-hevc",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec-auto-rotate",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "mediacodec-handle-resolution-change",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "start-on-prepared",
+          "value": "1"
+        },
+        {
+          "category": 1,
+          "name": "fflags",
+          "value": "fastseek"
+        },
+        {
+          "category": 4,
+          "name": "max-buffer-size",
+          "value": "5242880"
+        },
+        {
+          "category": 4,
+          "name": "packet-buffering",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "reconnect",
+          "value": "5"
+        },
+        {
+          "category": 4,
+          "name": "framedrop",
+          "value": "2"
+        },
+        {
+          "category": 2,
+          "name": "skip_loop_filter",
+          "value": "16"
+        },
+        {
+          "category": 2,
+          "name": "skip_frame",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "soundtouch",
+          "value": "1"
+        },
+        {
+          "category": 4,
+          "name": "sync-audio",
+          "value": "1"
+        },
+        {
+          "category": 1,
+          "name": "dns_cache_timeout",
+          "value": "600000"
+        },
+        {
+          "category": 4,
+          "name": "overlay-format",
+          "value": "842225234"
+        },
+        {
+          "category": 4,
+          "name": "enable-accurate-seek",
+          "value": "0"
+        },
+        {
+          "category": 4,
+          "name": "opensles",
+          "value": "0"
+        }
+      ]
+    }
+  ],
+  "ads": [
+    "mimg.0c1q0l.cn",
+    "www.googletagmanager.com",
+    "www.google-analytics.com",
+    "mc.usihnbcq.cn",
+    "mg.g1mm3d.cn",
+    "mscs.svaeuzh.cn",
+    "cnzz.hhttm.top",
+    "tp.vinuxhome.com",
+    "cnzz.mmstat.com",
+    "www.baihuillq.com",
+    "s23.cnzz.com",
+    "z3.cnzz.com",
+    "c.cnzz.com",
+    "stj.v1vo.top",
+    "z12.cnzz.com",
+    "img.mosflower.cn",
+    "tips.gamevvip.com",
+    "ehwe.yhdtns.com",
+    "xdn.cqqc3.com",
+    "www.jixunkyy.cn",
+    "sp.chemacid.cn",
+    "hm.baidu.com",
+    "s9.cnzz.com",
+    "z6.cnzz.com",
+    "um.cavuc.com",
+    "mav.mavuz.com",
+    "wofwk.aoidf3.com",
+    "z5.cnzz.com",
+    "xc.hubeijieshikj.cn",
+    "tj.tianwenhu.com",
+    "xg.gars57.cn",
+    "k.jinxiuzhilv.com",
+    "ppl.xunzhuo123.com",
+    "xomk.jiangjunmh.top",
+    "img.xunzhuo123.com",
+    "z1.cnzz.com",
+    "s13.cnzz.com",
+    "xg.huataisangao.cn",
+    "z7.cnzz.com",
+    "z2.cnzz.com",
+    "s96.cnzz.com",
+    "q11.cnzz.com",
+    "thy.dacedsfa.cn",
+    "xg.whsbpw.cn",
+    "s19.cnzz.com",
+    "z8.cnzz.com",
+    "s4.cnzz.com",
+    "f5w.as12df.top",
+    "www.92424.cn",
+    "k.wudejia.com",
+    "vivovip.mmszxc.top",
+    "qiu.xixiqiu.com",
+    "cdnjs.hnfenxun.com",
+    "cms.qdwght.com"
+  ]
 }

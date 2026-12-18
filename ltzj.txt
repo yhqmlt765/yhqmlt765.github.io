@@ -70,9 +70,10 @@ CETV-2,http://[2409:8087:1a0a:df::4031]:80/ottrrs.hl.chinamobile.com/PLTV/888888
 CETV-1,http://101.200.122.188:1234/923287154$咪咕视频
 CETV-2,http://101.200.122.188:1234/923287211$咪咕视频
 CETV-4,http://101.200.122.188:1234/923287339$咪咕视频
-CETV-1 中国教育,http://k.061899.xyz/k.php?id=cetv1
-CETV-2 中国教育,http://k.061899.xyz/k.php?id=cetv2
-CETV-4 中国教育,http://k.061899.xyz/k.php?id=cetv4
+CETV-1,http://120.198.84.146:9901/tsfile/live/1038_1.m3u8
+CETV-1,http://k.061899.xyz/k.php?id=cetv1
+CETV-2,http://k.061899.xyz/k.php?id=cetv2
+CETV-4,http://k.061899.xyz/k.php?id=cetv4
 CHC家庭影院,http://k.061899.xyz/k.php?id=jtyy
 CHC动作电影,http://k.061899.xyz/k.php?id=dzdy
 CHC影迷电影,http://k.061899.xyz/k.php?id=ymdy
@@ -236,7 +237,34 @@ CCTV-16奥林匹克,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-16-HQ
 CCTV-17农业农村,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-17-HQ/G_CCTV-17-HQ.m3u8
 // ↑小白
 
+//↓王子
+CCTV-1综合,http://120.198.84.146:9901/tsfile/live/1023_1.m3u8
+CCTV-2财经,http://120.198.84.146:9901/tsfile/live/1024_1.m3u8
+CCTV-3综艺,http://120.198.84.146:9901/tsfile/live/1025_1.m3u8
+CCTV-4中文国际,http://120.198.84.146:9901/tsfile/live/1026_1.m3u8
+CCTV-5体育,http://120.198.84.146:9901/tsfile/live/1027_1.m3u8
+CCTV-5⁺体育赛事,http://120.198.84.146:9901/tsfile/live/1005_1.m3u8
+CCTV-6电影,http://120.198.84.146:9901/tsfile/live/1028_1.m3u8
+CCTV-7国防军事,http://120.198.84.146:9901/tsfile/live/1029_1.m3u8
+CCTV-8电视剧,http://120.198.84.146:9901/tsfile/live/1030_1.m3u8
+CCTV-9纪录,http://120.198.84.146:9901/tsfile/live/1031_1.m3u8
+CCTV-10科教,http://120.198.84.146:9901/tsfile/live/1032_1.m3u8
+CCTV-11戏曲,http://120.198.84.146:9901/tsfile/live/1033_1.m3u8
+CCTV-12社会与法,http://120.198.84.146:9901/tsfile/live/1034_1.m3u8
+CCTV-13新闻,http://120.198.84.146:9901/tsfile/live/1035_1.m3u8
+CCTV-14少儿,http://120.198.84.146:9901/tsfile/live/1036_1.m3u8
+CCTV-16奥林匹克,http://120.198.84.146:9901/tsfile/live/1087_1.m3u8
+CCTV-17农业农村,http://120.198.84.146:9901/tsfile/live/1080_1.m3u8
+//↑王子
+
 📺数字频道,#genre#
+//↓王子
+CCTV兵器科技,http://120.198.84.146:9901/tsfile/live/1068_1.m3u8
+CCTV第一剧场,http://120.198.84.146:9901/tsfile/live/1001_1.m3u8
+CCTV风云音乐,http://120.198.84.146:9901/tsfile/live/1081_1.m3u8
+CCTV风云足球,http://120.198.84.146:9901/tsfile/live/1086_1.m3u8
+CCTV世界地理,http://120.198.84.146:9901/tsfile/live/1099_1.m3u8
+//↑王子
 CCTV-电视指南,http://bztv.tvbus.cc:8081/cdnlive/dszn.m3u8
 CCTV-第一剧场,http://bztv.tvbus.cc:8081/cdnlive/dyjc.m3u8
 CCTV-风云剧场,http://bztv.tvbus.cc:8081/cdnlive/fyjc.m3u8

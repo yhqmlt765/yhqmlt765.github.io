@@ -237,7 +237,7 @@
             "key": "WexAiYueYue",
             "name": "💥闪电┃秒播💥",
             "type": 3,
-"jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+ "jar":",/jar/n2.jar",
             "api": "csp_WexAiYueYueGuard",
             "searchable": 1,
             "quickSearch": 1,
@@ -247,7 +247,7 @@
             "key": "AppV7 | 大师兄",
             "name": "💥师兄┃秒播💥",
             "type": 3,
-            "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+             "jar":",/jar/n2.jar",
             "api": "csp_WexAppV7Guard",
             "searchable": 1,
             "changeable": 0,
@@ -261,7 +261,7 @@
             "key": "WexAiBoBo",
             "name": "🎇伯伯┃秒播🎇",
             "type": 3,
-           "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+            "jar":",/jar/n2.jar",
             "api": "csp_WexAiBoBoGuard",
             "searchable": 1,
             "quickSearch": 1,
@@ -284,15 +284,16 @@
       "name": "里黄｜金牌影视",
       "type": 3,
       "api": "./js/金牌影院_20261107_195010.js"
-    },
-    {
-      "key": "路漫漫",
-      "name": "里黄｜路漫漫",
-      "type": 3,
-      "api": "./js/路漫漫.js",
-      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/路漫漫.png"
-    },
-{
+    }, 
+{"key":"有声小说","name":"🎧有声┃小说","type":3,"jar":"./jar/fty2.jar","api":"csp_YueTingGuard","style":{"type":"rect","ratio":1},"searchable":0,"quickSearch":0,"changeable":0},
+{"key":"Bili","name":"🅱哔哔合集┃弹幕","type":3,"jar":"./jar/fty2.jar","api":"csp_BiliGuard","style":{"type":"rect","ratio":1.597},"searchable":1,"quickSearch":0,"changeable":0,"ext":{"json":"https://nos.netease.com/ysf/0075389dca9afadd4614e9713765ff17.txt"}},
+{"key":"Biliych","name":"🅱哔哔演唱会┃弹幕","type":3,"jar":"./jar/fty2.jar","api":"csp_BiliGuard","style":{"type":"rect","ratio":1.597},"searchable":0,"quickSearch":0,"changeable":0,"ext":{"json":"https://nos.netease.com/ysf/6496356286589c68f52c2f99c0c674c7.txt"}},
+{"key":"dr_兔小贝","name":"📚儿童┃启蒙","type":3,"jar":"./jar/fty2.jar","api":"./js/drpy2.min.js","ext":"./js/兔小贝.js","style":{"type":"rect","ratio":1.597},"searchable":0,"quickSearch":0,"changeable":0},
+{"key":"少儿教育","name":"📚少儿┃教育","type":3,"jar":"./jar/fty2.jar","api":"csp_BiliGuard","style":{"type":"rect","ratio":1.597},"searchable":0,"quickSearch":0,"changeable":0,"ext":{"json":"https://nos.netease.com/ysf/89370c8ddf36b5e1beb4d71adb921bda.txt"}},
+{"key":"小学课堂","name":"📚小学┃课堂","type":3,"jar":"./jar/fty2.jar","api":"csp_BiliGuard","style":{"type":"rect","ratio":1.597},"searchable":0,"quickSearch":0,"changeable":0,"ext":{"json":"https://nos.netease.com/ysf/d7a21cf34ede56f5c686ecfba5fc7e3f.txt"}},
+{"key":"初中课堂","name":"📚初中┃课堂","type":3,"jar":"./jar/fty2.jar","api":"csp_BiliGuard","style":{"type":"rect","ratio":1.597},"searchable":0,"quickSearch":0,"changeable":0,"ext":{"json":"https://nos.netease.com/ysf/8f55d520f8d70056695740ef151744a7.txt"}},
+       {"key":"高中教育","name":"📚高中┃课堂","type":3,"jar":"./jar/fty2.jar","api":"csp_BiliGuard","style":{"type":"rect","ratio":1.597},"searchable":0,"quickSearch":0,"changeable":0,"ext":{"json":"https://nos.netease.com/ysf/c66a4b5356141c49fd45ec51568017b4.txt"}},
+   {
       "key": "csp_XYQHiker_短剧五五",
       "name": "🍎红果•漫短🍎",
       "type": 3,
@@ -308,7 +309,7 @@
             "name": "🍉漫短┃小红🍉",
             "type": 3,
             "类型": "短剧",
-          "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+          "jar":"./jar/n2.jar",
             "api": "csp_ManJuAiHongGuoGuard",
             "searchable": 1,
             "changeable": 0
@@ -317,7 +318,7 @@
             "name": "🍉漫剧┃小龙🍉",
             "type": 3,
             "类型": "短剧",
-          "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+          "jar":"./jar/n2.jar",
             "api": "csp_ManJuAiHuoLongGuard",
             "searchable": 1,
             "changeable": 0
@@ -353,7 +354,7 @@
             "name": "🍉短剧┃好看🍉",
             "type": 3,
             "类型": "短剧",
-          "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+          "jar":"./jar/n2.jar",
             "api": "csp_DuanJuAiHaoKanGuard",
             "searchable": 1,
             "changeable": 0
@@ -362,7 +363,7 @@
             "name": "🍉短剧┃小猫🍉",
             "type": 3,
             "类型": "短剧",
-          "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+          "jar":"./jar/n2.jar",
             "api": "csp_DuanJuAiQiMiaoGuard",
             "searchable": 1,
             "changeable": 0
@@ -371,7 +372,7 @@
             "name": "🍉短剧┃星星🍉",
             "type": 3,
             "类型": "短剧",
-          "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+          "jar":"./jar/n2.jar",
             "api": "csp_DuanJuAiXingYaGuard",
             "searchable": 1,
             "changeable": 0
@@ -380,7 +381,7 @@
             "name": "🍉短剧┃小薇🍉",
             "type": 3,
             "类型": "短剧",
-          "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+          "jar":"./jar/n2.jar",
             "api": "csp_DuanJuAiWeiGuanGuard",
             "searchable": 1,
             "changeable": 0

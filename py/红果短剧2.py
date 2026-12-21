@@ -855,9 +855,125 @@ def _dm_query(device_id: str) -> str:
     ) % device_id
 
 
+def _dm_v5_rev_bits(v: int) -> int:
+    r = 0
+    for i in range(8):
+        r = ((r << 1) | ((v >> i) & 1)) & 0xFF
+    return r
+
+
+def _dm_v5_rc4_gorgon(data: bytes, key: bytes) -> bytes:
+    s = bytearray(range(256))
+    j = 0
+    for i in range(256):
+        j = (j + s[i] + key[i % len(key)]) & 255
+        s[i] = s[j]
+    out = bytearray()
+    i = 0
+    j = 0
+    for value in data:
+        i += 1
+        x = s[i & 255]
+        j += x
+        y = s[j & 255]
+        s[i & 255] = y
+        out.append(value ^ s[(y + y) & 255])
+    return bytes(out)
+
+
+def _dm_v5_gorgon(query: str, khronos: int, grnd: int, flags=(0x04, 0x05)) -> str:
+    """x-gorgon（v5 SDK 头，真机 flags 04 05）：Go sign.xGorgonFlags 逐行移植。
+    评论接口签名复用 signRequest 的 hasBody=false：body 段 MD5 全零。"""
+    qmd5 = hashlib.md5(query.encode("utf-8")).digest()
+    inp = (qmd5[:4] + bytes(4) + b"\0\0\0\0"
+           + struct.pack("<I", 0x040a0300)
+           + struct.pack(">I", khronos & 0xFFFFFFFF))
+    key = bytes((0x4A, flags[0], 0x16, (grnd >> 8) & 255, 0x47, 0x6C, flags[1], grnd & 255))
+    out = bytearray(_dm_v5_rc4_gorgon(inp, key))
+    n = len(out)
+    for i in range(n):
+        value = out[i]
+        swapped = ((value >> 4) | (value << 4)) & 0xFF
+        nxt = out[i + 1] if i + 1 < n else out[0]
+        out[i] = (~(_dm_v5_rev_bits(nxt ^ swapped) ^ 20)) & 0xFF
+    return (bytes((0x84, 0x04, grnd & 255, (grnd >> 8) & 255, flags[0], flags[1]))
+            + bytes(out)).hex()
+
+
+def _dm_v5_encode(pairs: list) -> str:
+    return "&".join(
+        quote(str(k), safe="-_.!~*'()") + "=" + quote(str(v), safe="-_.!~*'()")
+        for k, v in pairs
+    )
+
+
+def _dm_v5_base_pairs(identity: Mapping[str, Any]) -> list:
+    """评论接口签名 query 参数（顺序即签名顺序），对齐红果 7.3.9.32 真机。"""
+    return [
+        ("device_platform", "android"), ("os", "android"), ("ssmix", "a"),
+        ("_rticket", ""),
+        ("cdid", str(identity.get("cdid") or "")),
+        ("channel", "xiaomi_8662_64"), ("aid", "8662"), ("app_name", "novelread"),
+        ("version_code", "73932"), ("version_name", "7.3.9.32"),
+        ("manifest_version_code", "73932"), ("update_version_code", "73932"),
+        ("resolution", "1200*2670"), ("dpi", "460"),
+        ("device_type", "23127PN0CC"), ("device_brand", "Xiaomi"),
+        ("language", "zh"), ("os_api", "34"), ("os_version", "14"),
+        ("ac", "wifi"), ("host_abi", "arm64-v8a"), ("dragon_device_type", "phone"),
+        ("pv_player", "73932"), ("compliance_status", "0"),
+        ("need_personal_recommend", "1"), ("player_so_load", "1"),
+        ("is_android_pad_screen", "0"),
+        ("iid", str(identity.get("iid") or "")),
+        ("device_id", str(identity.get("device_id") or "")),
+    ]
+
+
+def _dm_sign_headers_v5(identity: Mapping[str, Any], now_ms: int = 0):
+    """v2.1.6 同款整套签名（2026-12-20）：旧 ladon+argus 参数已失效回 code 110001。
+
+    与蜂白影视 2.1.6 / 红果 7.3.9.32 的整套头一致：
+    x-khronos / x-ladon / x-argus / x-gorgon / x-helios / x-medusa（field 13 变体 5/12）。
+    查询串 = 基参 + ts + _rticket（毫秒，从 now_ms 起逐个 +1 直到命中摘要变体）。"""
+    if not now_ms:
+        now_ms = int(time.time() * 1000)
+    bmd5 = bytes(16)   # signRequest 里 body=nil：hasBody=false
+    base = _dm_v5_base_pairs(identity)
+    for offset in range(256):
+        ticket = now_ms + offset
+        khronos = ticket // 1000
+        query = _dm_v5_encode(base + [("ts", str(khronos)), ("_rticket", str(ticket))])
+        qsm3 = _p114__v5_sm3(query.encode("utf-8"))
+        if _p114__v5s_digest(qsm3, bmd5, khronos) is None:
+            continue
+        who = {
+            "device_id": str(identity.get("device_id") or ""),
+            "device_type": "23127PN0CC", "device_brand": "Xiaomi",
+            "os_version": "14", "version_name": "7.3.9.32",
+        }
+        grnd = _p114__v5_rnd_int32()
+        headers = {
+            "Accept": "application/json; charset=utf-8,application/x-protobuf",
+            "x-xs-from-web": "0",
+            "x-ss-req-ticket": str(ticket),
+            "x-tt-request-tag": "t=0;n=0",
+            "sdk-version": "2",
+            "passport-sdk-version": "50561",
+            "x-vc-bdturing-sdk-version": "3.7.2.cn",
+            "x-khronos": str(khronos),
+            "x-ladon": base64.b64encode(struct.pack(">I", khronos & 0xFFFFFFFF)).decode(),
+            "x-argus": base64.b64encode(struct.pack("<I", khronos & 0xFFFFFFFF)).decode(),
+            "x-gorgon": _dm_v5_gorgon(query, khronos, grnd),
+            "x-helios": _p114__v5_helios_v5(khronos),
+            "x-medusa": _p114__v5s_medusa(query, None, khronos, who, qsm3, bmd5),
+            "x-tt-dt": "",
+        }
+        return query, headers
+    raise HongguoPluginError("弹幕签名失败：无可用摘要变体")
+
+
 def _dm_page(vid: str, series_id: str, start_ms: int, device_id: str,
-             install_id: str = "") -> tuple[list, dict, dict]:
-    """取一个时间窗的弹幕，返回 (items, common_list_info, extra)。"""
+             install_id: str = "", cursor: str | None = None) -> tuple[list, dict, dict]:
+    """取一页弹幕，返回 (items, common_list_info, extra)。cursor 传入时按 cursor 翻页。"""
     payload = {
         "business_param": {
             "book_id": str(series_id),
@@ -872,14 +988,22 @@ def _dm_page(vid: str, series_id: str, start_ms: int, device_id: str,
         "server_channel": 1000,
         "sort": 1,
     }
+    if cursor is not None:
+        payload["cursor"] = str(cursor)
     body = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    query = _dm_query(device_id)
-    headers = {
-        "content-type": "application/json; charset=utf-8",
-        "User-Agent": "com.dragon.read",
-        "accept": "application/json",
-    }
-    headers.update(_dm_sign_headers(query, body, device_id, install_id))
+    try:
+        _dm_ident = _p114__v5_detail_identity()
+    except Exception:
+        _dm_ident = {"device_id": device_id, "iid": install_id, "cdid": ""}
+    try:
+        query, sign_headers = _dm_sign_headers_v5(_dm_ident)
+    except Exception:
+        # 兜底：老签名（已大概率被服务端拒；仅防 v5s 依赖异常把弹幕整条链路打断）
+        query = _dm_query(device_id)
+        sign_headers = _dm_sign_headers(query, body, device_id, install_id)
+    headers = dict(sign_headers)
+    headers["content-type"] = "application/json; charset=utf-8"
+    headers["User-Agent"] = "com.phoenix.read/73932 (Linux; U; Android 14; zh_CN)"
     url = "https://%s/novel/commentapi/comment/list/%s/v1/?%s" % (_DM_HOST, vid, query)
     sess = requests.Session()
     sess.trust_env = False
@@ -946,70 +1070,37 @@ def _dm_page(vid: str, series_id: str, start_ms: int, device_id: str,
 
 
 def _dm_fetch(vid: str, series_id: str, device_id: str, install_id: str = "") -> list:
-    """按 30s 窗口取整集弹幕，返回按时间排序的 [{text, ms}]。
+    """cursor 翻页取整集弹幕，返回按时间排序的 [{text, ms}]。
 
-    next_query_danmaku_list_time 小于等于当前窗口起点才表示片尾；
-    普通空窗仍会返回下一窗口时间，不能据此提前停止。
+    2026-12-20：评论接口弹幕签名改版（ladon+argus 旧头回 110001）修好后发现：
+    旧「30s 窗口 start_offset_time」每窗返回同一批（0/30s/60s 三窗都是 0..64s 那批），
+    改按 common_list_info.cursor 翻页，翻到 has_more 为假或 cursor 不再变化为止。
     """
     global _DM_LAST_ERR
     _DM_CONTEXT.last_err = ""
     items: list = []
     seen: set = set()
-    windows = [i * _DM_WINDOW_MS for i in range(_DM_MAX_WINDOWS)]
-    stop = False
-    try:
-        pool = concurrent.futures.ThreadPoolExecutor(max_workers=_DM_PAGE_WORKERS)
-    except Exception:
-        pool = None
-    try:
-        for base in range(0, len(windows), _DM_PAGE_WORKERS):
-            if stop:
-                break
-            batch = windows[base:base + _DM_PAGE_WORKERS]
-            if pool is None:
-                results = []
-                for start in batch:
-                    try:
-                        results.append(_dm_page(vid, series_id, start, device_id, install_id))
-                    except Exception as exc:
-                        _DM_CONTEXT.last_err = str(exc)
-                        if not _DM_LAST_ERR:
-                            _DM_LAST_ERR = str(exc)
-                        results.append(([], {}, {}))
-            else:
-                futures = [pool.submit(_dm_page, vid, series_id, start, device_id, install_id)
-                           for start in batch]
-                results = []
-                for future in futures:
-                    try:
-                        results.append(future.result(timeout=25))
-                    except Exception as exc:
-                        _DM_CONTEXT.last_err = str(exc)
-                        if not _DM_LAST_ERR:
-                            _DM_LAST_ERR = str(exc)
-                        results.append(([], {}, {}))
-            for start, (page, _info, extra) in zip(batch, results):
-                if page:
-                    for item in page:
-                        key = (item["text"], item["ms"] // 500)
-                        if key in seen:
-                            continue
-                        seen.add(key)
-                        items.append(item)
-                try:
-                    next_ms = int(extra.get("next_query_danmaku_list_time") or 0)
-                except (TypeError, ValueError):
-                    next_ms = 0
-                # 例：150000ms 空窗返回 next=103267ms，才是真的片尾；
-                # 中间空窗返回 next=start+30000，必须继续向后取。
-                if not page and 0 < next_ms <= start:
-                    stop = True
-    finally:
-        if pool is not None:
-            try:
-                pool.shutdown(wait=False)
-            except Exception:
-                pass
+    cursor = ""
+    for _page_i in range(_DM_MAX_WINDOWS):
+        try:
+            page, info, _extra = _dm_page(vid, series_id, 0, device_id, install_id, cursor=cursor)
+        except Exception as exc:
+            _DM_CONTEXT.last_err = str(exc)
+            if not _DM_LAST_ERR:
+                _DM_LAST_ERR = str(exc)
+            if not items:
+                return []
+            break
+        for item in page:
+            key = (item["text"], item["ms"] // 500)
+            if key in seen:
+                continue
+            seen.add(key)
+            items.append(item)
+        nxt = str(info.get("cursor") or "")
+        if not info.get("has_more") or not nxt or nxt == cursor:
+            break
+        cursor = nxt
     items.sort(key=lambda x: x["ms"])
     return items
 
@@ -6134,7 +6225,10 @@ def _p114__v5_register_identity() -> dict:
             )
             if resp.status_code == 429 or resp.status_code >= 500:
                 raise HongguoPluginError("设备注册 HTTP %d" % resp.status_code)
-            return _p114__v5_parse_response(resp.content, resp.status_code)
+            ident = _p114__v5_parse_response(resp.content, resp.status_code)
+            if not ident.get("cdid"):
+                ident["cdid"] = cdid
+            return ident
         except (requests.RequestException, HongguoPluginError, RuntimeError) as err:
             last_err = err
             if attempt == 0:
@@ -6312,6 +6406,454 @@ def _hg_resolve_episodes(series_id: str, web_vids: Any) -> list[str]:
             _hg_remember_episode_alias(web[index], app_vid)
             _dm_remember_series(web[index], sid)
     return app
+
+
+# ===================================================================
+# 2026-12-20 参照蜂白影视 2.1.6（Go hgsign SignPlaybackV5）实测通过的 V5 方案
+#   - 终点：POST /novel/player/multi_video_model/v1/，74332 / 7.4.3.32 设备集
+#   - x-medusa 真机布局（status 369、device block、计数器、时钟、lp/fl）
+#   - f13 摘要支持变体 5 / 12，_rticket 毫秒步进直到命中
+# ===================================================================
+_p114__v5s_DEVICE = {
+    "brand": "Xiaomi", "model": "23127PN0CC", "os_version": "14", "os_api": 34,
+    "build": "UKQ1.230804.001", "resolution": "1200*2670", "dpi": 460,
+    "channel": "xiaomi_8662_64",
+}
+_p114__v5s_UA = ("com.phoenix.read/74332 (Linux; U; Android 14; zh_CN; 23127PN0CC; "
+                 "Build/UKQ1.230804.001; Cronet/TTNetVersion:8d40f833 2026-03-03 "
+                 "QuicVersion:21ac1950 2025-11-18)")
+_p114__v5s_HOSTS = ("api5-normal-sinfonlinea.fqnovel.com",
+                    "api5-normal-sinfonlineb.fqnovel.com")
+_p114__v5s_PATH = "/novel/player/multi_video_model/v1/"
+_p114__v5s_VC = "74332"
+_p114__v5s_VN = "7.4.3.32"
+_p114__v5s_APPID = "8662"
+_p114__v5s_STATUS = 369
+_p114__v5s_LICENSE = "646637794"
+_p114__v5s_MAGIC = bytes.fromhex("2d4b4fca49750d433fb5ae2c226dcc56")
+_p114__v5s_SIGN_KEY = bytes.fromhex(
+    "b23c2a470a20d105dc3f8c4438f8272ed46d6c89ffdcdedd5108698d26e9489d")
+_p114__v5s_PROC_NS = time.time_ns()
+_p114__v5s_ENV = {
+    "pid": 3000 + (_p114__v5s_PROC_NS % 25000),
+    "ppid": 500 + ((_p114__v5s_PROC_NS // 25000) % 700),
+    "launch_ms": int(time.time() * 1000),
+    "clock18": 766353820, "clock19": 16, "clock20": -1072050540,
+    "channel": "xiaomi_8662_64",
+    "un_h": 2398682137, "sts": 27, "fkd": 1963693275, "pd": 1442983616,
+    "lp": "2|520830913092|521433182354|2078052786776|1081701896",
+    "fl": "0|0|2523408538|2586339478|997724116|0|0|0|0|606600138",
+}
+_p114__v5s_COUNTER = [20 + (time.time_ns() % 100)]
+_p114__v5s_F13_IV = (0x79e0f2fb, 0xc8b52570, 0xebc2f8cd, 0x7c104d93)
+_p114__v5s_F13_FINAL = (0x19be4866, 0xe85986b4, 0xe19b326e, 0x71d1d7d4)
+_p114__v5s_F13_PAD = bytes((0x84, 0x96, 0x77, 0x9d, 0xd4, 0x15, 0x0b, 0xf8))
+_p114__v5s_F13_K = (
+    0xa7aefe20, 0x7149f1d6, 0x47e4ca07, 0xe9b58f67, 0x93b924de, 0xc614d0f5, 0x38afe0ef, 0xb2bbad73,
+    0xe24444c3, 0x9d3aec9b, 0xdf7b37e4, 0xd8b16d40, 0xf8ac31b8, 0x76b9a90b, 0x31d833ee, 0x953fce64,
+    0x6a6b2b48, 0x8c138276, 0x6d24a010, 0x18da124b, 0xbbeb82ee, 0x39f7ea56, 0x149f4fe1, 0x229946bc,
+    0x0327f309, 0xf4f50e66, 0x62d569aa, 0x78419f92, 0x4db088a7, 0x7430a018, 0xf31d88f4, 0x2f4ed651,
+    0x9b13fe59, 0x45c5910d, 0x374bf0ec, 0xd5a5b69e, 0xefaceb16, 0x714f4811, 0x4c98233b, 0xc9e6e7b1,
+    0xd0623b3f, 0xdf5e4f6f, 0xccb31244, 0xaddab856, 0x6faf9c9e, 0x62804e10, 0x6fa7e29d, 0x7e429d51,
+    0xcdb31e01, 0xb339e419, 0xe497a8a3, 0xebeca6bc, 0x1746cd57, 0xfbf4f54a, 0xd5ea2a8b, 0xb4f02ed2,
+    0x0512b192, 0xefad4d29, 0xd59bec05, 0x2a1436e2, 0xfaea73c1, 0x1ebdbae8, 0x8ff257bd, 0x2d59351d,
+)
+_p114__v5s_F13_ORDER = (
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+    0, 10, 5, 14, 3, 4, 15, 13, 6, 1, 12, 8, 9, 7, 11, 2,
+    8, 10, 3, 1, 14, 3, 7, 2, 5, 0, 13, 9, 11, 4, 15, 12,
+    8, 9, 15, 10, 2, 6, 5, 13, 13, 1, 7, 3, 11, 14, 4, 12,
+)
+_p114__v5s_F13_SHIFT = (
+    7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22,
+    5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20,
+    4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23,
+    6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21,
+)
+_p114__v5s_BRANCH0_INIT = (
+    0x7aba4fc8, 0x67166507, 0x6403fa00, 0x340f512f,
+    984304912, 3005047866, 2874125293, 2152413264,
+)
+
+
+def _p114__v5s_f32(v):
+    return struct.unpack("<f", struct.pack("<f", float(v)))[0]
+
+
+def _p114__v5s_ror32(value, count):
+    n = count & 31
+    v = value & 0xffffffff
+    if n == 0:
+        return v
+    return ((v >> n) | (v << (32 - n))) & 0xffffffff
+
+
+def _p114__v5s_rol32(value, count):
+    n = count & 31
+    v = value & 0xffffffff
+    if n == 0:
+        return v
+    return ((v << n) | (v >> (32 - n))) & 0xffffffff
+
+
+def _p114__v5s_ror8(value, count):
+    n = count & 7
+    v = value & 0xff
+    if n == 0:
+        return v
+    return ((v >> n) | (v << (8 - n))) & 0xff
+
+
+def _p114__v5s_tail(head):
+    h = 0x20220420
+    for i in range(8):
+        cb = head[i]
+        if (i & 1) == 0:
+            h = ((h << 7) ^ cb ^ (h >> 3) ^ h) & 0xffffffff
+        else:
+            h = (~(((h << 11) | cb) ^ (h >> 5) ^ h)) & 0xffffffff
+    out = bytearray(h.to_bytes(4, "little"))
+    out[0] &= 0xdb
+    out[3] ^= 1
+    return bytes(out)
+
+
+def _p114__v5s_head_md5(qsm3, bmd5, ts):
+    inp = qsm3 + bmd5 + _p114__v5_le32(ts)
+    w = lambda at: int.from_bytes(inp[at:at + 4], "little")
+    pad = bytes(_p114__v5s_ror8(b, (ts - 1) & 7) for b in _p114__v5s_F13_PAD)
+    m = [w(36), w(32), int.from_bytes(pad[:4], "little"), w(24),
+         w(40), w(28), int.from_bytes(pad[4:], "little"), w(44),
+         w(0), w(4), w(8), 0x1a0,
+         w(48), w(16), w(20), w(12)]
+    iv = [_p114__v5s_ror32(v, (ts + 2) & 31) for v in _p114__v5s_F13_IV]
+    a, b, c, d = iv
+    for i in range(64):
+        r = i // 16
+        if r == 0:
+            f = d ^ (b & (c ^ d))
+        elif r == 1:
+            f = c ^ (d & (b ^ c))
+        elif r == 2:
+            f = b ^ c ^ d
+        else:
+            f = c ^ (b | ((~d) & 0xffffffff))
+        k = _p114__v5s_ror32(_p114__v5s_F13_K[i], ts + 3 + r)
+        x = (a + f + m[_p114__v5s_F13_ORDER[i]] + k) & 0xffffffff
+        a, b, c, d = d, (b + _p114__v5s_rol32(x, _p114__v5s_F13_SHIFT[i])) & 0xffffffff, b, c
+    state = (a, b, c, d)
+    out = bytearray()
+    for i in range(4):
+        out += _p114__v5_le32(((iv[i] + state[i]) & 0xffffffff) ^
+                              _p114__v5s_ror32(_p114__v5s_F13_FINAL[i], ts + 8))
+    return bytes(out)
+
+
+def _p114__v5s_head_sha(qsm3, bmd5, ts):
+    seed = 0x9d4a97c2
+    count = seed + ts
+    table = [_p114__v5s_ror32(v, count + 1) for v in _p114__v5_HASH_TABLE]
+    pad = bytes(((v | (v << 8)) >> ((count + 2) & 7)) & 0xff for v in (0xfa, 0x45, 0x61, 0xd7))
+    data = qsm3 + bmd5 + _p114__v5_le32(ts) + pad + bytes((0, 0, 0, 0, 0, 0, 1, 0xa0))
+    di = [int.from_bytes(data[o:o + 4], "big") for o in range(0, len(data), 4)]
+    di0 = di[0]
+    for i in range(112):
+        di1 = di[i + 1]
+        di14 = di[i + 14]
+        r1 = _p114__v5s_rol32(di1, 14) ^ _p114__v5s_rol32(di1, 25) ^ (di1 >> 3)
+        r2 = _p114__v5s_rol32(di14, 13) ^ _p114__v5s_rol32(di14, 15) ^ (di14 >> 10)
+        di.append((di0 + di[i + 9] + r1 + r2) & 0xffffffff)
+        di0 = di1
+    initial = [_p114__v5s_ror32(v, count) for v in _p114__v5s_BRANCH0_INIT]
+    state = list(initial)
+    rounds = (96, 1, 3, 4, 0, 6, 5, 2, 0, 7, 7)
+    for i in range(rounds[0]):
+        base = seed + i
+        w = di[base & 127]
+        n1 = ((state[rounds[3]] ^ state[rounds[4]]) & state[rounds[1]]) ^ state[rounds[3]]
+        n2 = (_p114__v5s_rol32(state[rounds[1]], 26) ^ _p114__v5s_rol32(state[rounds[1]], 21)
+              ^ _p114__v5s_rol32(state[rounds[1]], 7))
+        n4 = (w + n1 + n2 + table[base & 63] + state[rounds[5]]) & 0xffffffff
+        n5 = (_p114__v5s_rol32(state[rounds[2]], 30) ^ _p114__v5s_rol32(state[rounds[2]], 19)
+              ^ _p114__v5s_rol32(state[rounds[2]], 10))
+        n6 = ((state[rounds[2]] & state[rounds[6]]) |
+              ((state[rounds[2]] | state[rounds[6]]) & state[rounds[7]]))
+        n7 = (n5 + n6) & 0xffffffff
+        old = state[rounds[9]]
+        last = state[-1]
+        state = [last] + state[:-1]
+        state[rounds[10]] = (n7 + n4) & 0xffffffff
+        state[rounds[8]] = (old + n4) & 0xffffffff
+    result = bytearray(32)
+    for i in range(8):
+        result[i * 4:i * 4 + 4] = _p114__v5_be32((state[i] + initial[i]) & 0xffffffff)
+    return bytes(result[i] ^ result[i + 16] for i in range(16))
+
+
+def _p114__v5s_digest(qsm3, bmd5, ts):
+    variant = _p114__v5_get_iv(
+        _p114__v5_get_iv(_p114__v5_get_iv(0x20230928, qsm3), bmd5),
+        _p114__v5_le32(ts)) & 15
+    if variant == 5:
+        head = _p114__v5s_head_md5(qsm3, bmd5, ts)
+    elif variant == 12:
+        head = _p114__v5s_head_sha(qsm3, bmd5, ts)
+    else:
+        return None
+    return head + _p114__v5s_tail(head)
+
+
+def _p114__v5s_device_of(device_id, model, brand, os_version):
+    h = hashlib.sha256(b"medusa-device\x00" + device_id.encode("utf-8")).digest()
+
+    def pick(i, n):
+        return int.from_bytes(h[i * 4:i * 4 + 4], "little") % n
+
+    storage = _p114__v5s_f32(
+        _p114__v5s_f32([106.83, 108.57, 229.36, 233.91, 487.62][pick(0, 5)])
+        + _p114__v5s_f32(pick(1, 400) / 1000.0))
+    memory = _p114__v5s_f32(
+        _p114__v5s_f32([5.37, 7.42, 11.18, 15.07][pick(2, 4)])
+        + _p114__v5s_f32(pick(3, 90) / 1000.0))
+    day = 86400000
+    return {
+        "model": model or "", "brand": brand or "", "os_version": os_version or "",
+        "install_ms": 1795440816000 - day - pick(4, 20 * day),
+        "storage": storage,
+        "storage_free": _p114__v5s_f32(storage * (0.25 + pick(5, 500) / 1000.0)),
+        "memory": memory,
+        "memory_free": _p114__v5s_f32(0.35 + pick(6, 900) / 1000.0),
+    }
+
+
+def _p114__v5s_devblock(device_id, dev, env, now_ms):
+    def st(v):
+        return v if v else "!notset!"
+
+    fields = [
+        (1, 1, "sint"), (3, _p114__v5s_APPID, "string"), (4, device_id, "string"),
+        (5, "!notset!", "string"), (6, "!noperm!", "string"),
+        (7, -888888, "sint"), (8, -888888, "sint"), (9, 2, "sint"), (10, -888888, "sint"),
+        (11, "!notset!", "string"), (12, "Asia/Shanghai,8", "string"), (13, "zh_CN", "string"),
+        (14, 8, "sint"),
+        (16, dev["storage"], "float"), (17, dev["storage_free"], "float"),
+        (18, dev["memory"], "float"), (19, dev["memory_free"], "float"),
+        (20, _p114__v5s_f32(dev["storage"] * 2), "float"),
+        (21, _p114__v5s_f32(dev["storage_free"] * 2), "float"),
+        (22, st(dev["os_version"]), "string"),
+        (23, 60, "sint"), (24, 10, "sint"),
+        (25, dev["install_ms"], "sint"), (26, env["launch_ms"] + 540, "sint"),
+        (27, dev["install_ms"], "sint"), (28, now_ms, "sint"), (29, 1, "sint"),
+        (30, st(dev["model"]), "string"), (31, st(dev["brand"]), "string"),
+        (32, "!notset!", "string"), (33, "!notset!", "string"), (34, "!notset!", "string"),
+        (35, st(dev["brand"]), "string"), (36, "!notset!", "string"),
+        (38, 3, "sint"), (40, env["launch_ms"], "sint"),
+    ]
+    return _p114__v5_proto(fields)
+
+
+def _p114__v5s_env(ts, device_id, who, dev, env, rnd_msg):
+    now_ms = ts * 1000 + (rnd_msg % 1000)
+    uptime = ts - env["launch_ms"] // 1000
+    if uptime < 1:
+        uptime = 1
+    version = who.get("version_name") or "!notset!"
+    fields = [
+        (1, uptime, "sint"),
+        (6, "v04.10.03.04-bugfix", "string"),
+        (7, env["pid"], "sint"),
+        (8, env["channel"], "string"),
+        (12, _p114__v5s_devblock(device_id, dev, env, now_ms), "bytes"),
+        (13, b"", "bytes"),
+        (14, version, "string"),
+        (15, env["ppid"], "sint"),
+        (18, ts + env["clock18"], "sint"),
+        (19, ts + env["clock19"], "sint"),
+        (20, ts + env["clock20"], "sint"),
+    ]
+    return _p114__v5_proto(fields)
+
+
+def _p114__v5s_medusa(query, body, khronos, who, qsm3, bmd5):
+    f13 = _p114__v5s_digest(qsm3, bmd5, khronos)
+    if not f13:
+        raise RuntimeError("v5 medusa digest unavailable")
+    rnd_msg = _p114__v5_rnd_int32() & 0x7fffffff
+    rnd_key = _p114__v5_rnd_int32() & 0x7fffffff
+    rnd_packed = _p114__v5_rnd_int32() & 0x7fffffff
+    device_id = str(who["device_id"])
+    dev = _p114__v5s_device_of(device_id, who.get("device_type"),
+                               who.get("device_brand"), who.get("os_version"))
+    env = _p114__v5s_ENV
+    env_blob = _p114__v5s_env(khronos, device_id, who, dev, env, rnd_msg)
+    env_json = ('{"cmr":16777216,"cmr2":16777216,"un_h":%d,"vpn":0,"sts":%d,"kd":0,"fkd":%d,'
+                '"pd":%d,"lp":%s,"fl":%s,"dyn":"","do":0,"tk":true}') % (
+        env["un_h"], env["sts"], env["fkd"], env["pd"],
+        json.dumps(env["lp"]), json.dumps(env["fl"]))
+    _p114__v5s_COUNTER[0] += 1
+    counters = _p114__v5_proto([
+        (1, _p114__v5s_COUNTER[0], "sint"), (2, 5, "sint"),
+        (3, 694367, "sint"), (5, 694367, "sint"),
+    ])
+    message = _p114__v5_proto([
+        (1, _p114__v5s_MAGIC, "bytes"), (2, 5, "sint"), (3, rnd_msg, "sint"),
+        (4, _p114__v5s_APPID, "string"), (5, device_id, "string"),
+        (6, _p114__v5s_LICENSE, "string"),
+        (7, who.get("version_name") or "", "string"),
+        (8, "v04.10.03-ml-android", "string"), (9, 0x040a0300, "sint"),
+        (10, bytes(8), "bytes"), (12, khronos, "sint"), (13, f13, "bytes"),
+        (14, qsm3[:6], "bytes"), (15, counters, "bytes"),
+        (17, khronos, "sint"), (20, "none", "string"), (21, _p114__v5s_STATUS, "sint"),
+        (23, env_blob, "bytes"), (24, env_json, "string"),
+    ])
+    hash_, seed = _p114__v5_key_hash(_p114__v5s_SIGN_KEY, rnd_key)
+    transformed = bytearray(_p114__v5_xmxor(message, hash_))
+    transformed = bytearray(8) + transformed
+    transformed.reverse()
+    for i in range(len(transformed)):
+        transformed[i] = (transformed[i] ^ seed[(~i) & 3]) & 0xFF
+    check = (((qsm3[0] & 63) << 14) | 0x18000001 | ((f13[0] & 63) << 8)) & _p114__v5_U32
+    packed = (bytes((0xCA,)) + _p114__v5_le32(rnd_packed) + _p114__v5_le32(check)
+              + bytes(transformed) + bytes(((rnd_key >> 16) & 255, (rnd_key >> 24) & 255)))
+    encrypted = _p114__v5_AesV3(_p114__v5_md5(_p114__v5s_SIGN_KEY[:16]), khronos).encrypt(
+        packed, _p114__v5_md5(_p114__v5s_SIGN_KEY[16:32]))
+    prefix = bytearray(_p114__v5_le32(5) + _p114__v5s_MAGIC)
+    ts_le = _p114__v5_le32(khronos)
+    for i in range(len(prefix)):
+        prefix[i] ^= ts_le[i & 3]
+    return base64.b64encode(
+        bytes(prefix) + bytes((rnd_key & 255, (rnd_key >> 8) & 255, 0, 1)) + encrypted
+    ).decode("ascii")
+
+
+def _p114__v5s_params(identity):
+    d = _p114__v5s_DEVICE
+    cdid = identity.get("cdid") or str(uuid.uuid4())
+    return {
+        "device_platform": "android", "os": "android", "ssmix": "a", "_rticket": "",
+        "cdid": cdid, "channel": d["channel"], "aid": _p114__v5s_APPID, "app_name": "novelread",
+        "version_code": _p114__v5s_VC, "version_name": _p114__v5s_VN,
+        "manifest_version_code": _p114__v5s_VC, "update_version_code": _p114__v5s_VC,
+        "resolution": d["resolution"], "dpi": str(d["dpi"]),
+        "device_type": d["model"], "device_brand": d["brand"],
+        "language": "zh", "os_api": str(d["os_api"]), "os_version": d["os_version"],
+        "ac": "wifi", "host_abi": "arm64-v8a", "dragon_device_type": "phone",
+        "pv_player": _p114__v5s_VC, "compliance_status": "0",
+        "need_personal_recommend": "1", "player_so_load": "1",
+        "is_android_pad_screen": "0",
+        "iid": str(identity.get("iid") or ""),
+        "device_id": str(identity.get("device_id") or ""),
+    }
+
+
+def _p114__v5s_sign(values, body, now_ms):
+    ts = now_ms // 1000
+    bmd5 = _p114__v5_md5(body) if body else bytes(16)
+    for offset in range(1024):
+        qv = dict(values)
+        qv["_rticket"] = str(now_ms + offset)
+        query = _p114__v5_encode_v5_query(qv)
+        qsm3 = _p114__v5_sm3(query.encode("utf-8"))
+        if _p114__v5s_digest(qsm3, bmd5, ts) is None:
+            continue
+        headers = {
+            "Content-Type": "application/json; charset=utf-8",
+            "x-khronos": str(ts),
+            "x-helios": _p114__v5_helios_v5(ts),
+            "x-medusa": _p114__v5s_medusa(query, body, ts, values, qsm3, bmd5),
+        }
+        if body:
+            headers["x-ss-stub"] = _p114__v5_md5(body).hex().upper()
+        return query, headers
+    raise RuntimeError("playback V5 signing unavailable")
+
+
+def _p114__v5s_fetch(video_id, identity=None, deadline=None):
+    vid = _text(video_id)
+    if not vid.isdigit():
+        raise HongguoPluginError("分集编号无效")
+    if identity is None:
+        identity = _p114__v5_detail_identity()
+    payload = {
+        "biz_param": {
+            "detail_page_version": 0, "device_level": 1, "disable_digg_stat": False,
+            "disable_video_relate_book": False, "need_all_video_definition": True,
+            "need_mp4_align": False, "use_os_player": False, "use_server_dns": False,
+            "video_platform": 1024,
+        },
+        "mixed_video_id_map": {"1004": [vid]},
+        "dr_scene": "player",
+    }
+    raw_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    try:
+        body = gzip.compress(raw_json, mtime=0)
+    except TypeError:
+        body = gzip.compress(raw_json)
+    now_ms = int(time.time() * 1000)
+    values = _p114__v5s_params(identity)
+    query, sign_headers = _p114__v5s_sign(values, body, now_ms)
+    headers = {
+        "User-Agent": _p114__v5s_UA,
+        "Accept": "application/json; charset=utf-8,application/x-protobuf",
+        "x-ss-dp": _p114__v5s_APPID,
+        "lc": "101",
+        "x-reading-request": "%d-%d" % (now_ms, random.randrange(1000000000)),
+        "x-xs-from-web": "0",
+        "Content-Encoding": "gzip",
+    }
+    headers.update(sign_headers)
+    last_err = None
+    timeout = _p114__v5_request_timeout(deadline, 8.0)
+    for host in _p114__v5s_HOSTS:
+        url = "https://" + host + _p114__v5s_PATH + "?" + query
+        try:
+            resp = requests.post(url, data=body, headers=headers, timeout=timeout,
+                                 allow_redirects=False)
+        except requests.RequestException as err:
+            last_err = HongguoPluginError("V5 取流请求异常: %s" % err)
+            continue
+        if resp.status_code != 200:
+            last_err = HongguoPluginError("V5 取流 HTTP %d" % resp.status_code)
+            continue
+        text = resp.text
+        if not text.strip():
+            last_err = HongguoPluginError("V5 取流 HTTP 200 空响应")
+            continue
+        try:
+            j = json.loads(text)
+        except Exception:
+            last_err = HongguoPluginError("V5 取流响应不是 JSON")
+            continue
+        code = int(j.get("Code", j.get("code", 0)) or 0)
+        data = j.get("data")
+        if code != 0 or not isinstance(data, Mapping) or not data:
+            last_err = HongguoPluginError("V5 取流未返回 data（code=%s）" % code)
+            continue
+        entries = data.get("1004")
+        if not isinstance(entries, Mapping):
+            entries = data
+        entry = entries.get(vid)
+        if not isinstance(entry, Mapping):
+            entry = next((v for v in entries.values()
+                          if isinstance(v, Mapping) and v.get("video_model") is not None), None)
+        if not isinstance(entry, Mapping) or entry.get("video_model") is None:
+            last_err = HongguoPluginError("V5 取流未返回所选分集")
+            continue
+        vm = entry.get("video_model")
+        if isinstance(vm, str):
+            try:
+                vm = json.loads(vm)
+            except ValueError:
+                last_err = HongguoPluginError("V5 video_model JSON 无效")
+                continue
+        if isinstance(vm, Mapping) and vm:
+            return dict(vm)
+        last_err = HongguoPluginError("V5 video_model 为空")
+    raise last_err or HongguoPluginError("V5 取流失败")
+
+
+def _p114__v5s_model(video_id, identity=None, deadline=None):
+    return {"video_model": _p114__v5s_fetch(video_id, identity, deadline)}
 
 
 def _p114__v5_request_timeout(deadline: float | None, default: float = 8.0) -> float:
@@ -6658,7 +7200,7 @@ def _p114_preload_first_network(video_id: str, deadline: float | None = None):
                 identity = _p114__v5_detail_identity(force=True)
             except Exception:
                 pass
-        for _fn in (_p114__v5_vm_model, _p114__v5_preload_model):
+        for _fn in (_p114__v5s_model, _p114__v5_vm_model, _p114__v5_preload_model):
             try:
                 entry = _fn(video_id, identity, deadline=deadline)
                 raw = entry.get("video_model")

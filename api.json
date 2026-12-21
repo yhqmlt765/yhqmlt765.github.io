@@ -1382,7 +1382,7 @@
 {"key":"py_文才","name":"🍊里黄┃文才影视","type":3,"api":"./py/文才影视.py","searchable":1,"quickSearch":1,"filterable":1,"ext":{"site":"https://www.hkybqufgh.com,https://www.sizhengxt.com,https://0996zp.com,https://9zhoukj.com/,https://www.sizhengxt.com,https://www.tjrongze.com,https://www.jiabaide.cn,https://cqzuoer.com"}},
 {"key":"豆花影视","name":"🍊里黄┃豆花影视","api":"./py/豆花影视.py","filterable":1,"quickSearch":1,"searchable":1,"type":3},
 {"key":"热播APP","name":"🍊里黄┃热播影视","api":"./py/热播APP.py","filterable":1,"quickSearch":1,"searchable":1,"type":3},
-{"key":"金牌123","name":"🍊里黄｜金牌影视","type":3,"api":"./js/金牌影院_20261107_195010.js"},
+{"key":"金牌123","name":"🍊里黄｜金牌影视","type":3,"api":"./py/金牌影院.py"},
 {"key":"路漫漫","name":"🍊路漫漫","type":3,"api":"./js/路漫漫.js","ext":"https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/路漫漫.png"},
 {"key":"cy_央视网","name":"🍊里黄┃央视网","type":3,"api":"https://ghfast.top/https://raw.githubusercontent.com/daiweicuhn521/waynfifdwj/refs/heads/main/%E5%A4%AE%E8%A7%86%E7%BD%91.py","group":"播放","searchable":1,"quickSearch":1,"filterable":1},
 {"key":"cy_央视频","name":"🍊里黄┃央视频","type":3,"api":"./py/央视频.py","group":"播放","searchable":1,"quickSearch":1,"filterable":1},

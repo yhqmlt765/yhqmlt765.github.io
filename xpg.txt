@@ -17,7 +17,8 @@
 "api":"csp_LiteApple",
 "searchable":1,
 "quickSearch":1,
-"filterable":1,"jar": "http://jar.jsy666.xyz/1119/260208.jar;md5;878a11ac710314da415081fc86febb0c"
+"filterable":1,
+"jar": "http://jar.jsy666.xyz/1119/260208.jar;md5;878a11ac710314da415081fc86febb0c"
 },
 
 
@@ -109,6 +110,234 @@
         "分类": "电影$1#电视剧$2#综艺$3#动漫$4"
       }
     },
+{
+            "name": "热播影视",
+            "key": "Rbys",
+            "type": 3,
+            "api": "csp_RbysAmns",
+         "jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "Rbys"
+        },
+        {
+            "name": "橘汁影视",
+            "key": "Juzhi",
+            "type": 3,
+            "api": "csp_JuzhiAmns",
+"jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "Juzhi"
+        },
+        {
+            "name": "热播影视",
+            "key": "Rbys",
+            "type": 3,
+            "api": "csp_RbysAmns",
+"jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "Rbys"
+        },
+        {
+            "name": "杜北影视",
+            "key": "Dubk",
+            "type": 3,
+            "api": "csp_DubkAmns",
+"jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "Dubk"
+        },
+        {
+            "name": "韩剧影视",
+            "key": "Hxq",
+            "type": 3,
+            "api": "csp_HxqAmns",
+"jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1
+        },
+        {
+            "name": "瓜子影视",
+            "key": "Guazi",
+            "type": 3,
+            "api": "csp_GuaziAmns",
+"jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "Guazi"
+        },
+        {
+            "name": "金牌影视",
+            "key": "JinPai",
+            "type": 3,
+            "api": "csp_JinPaiAmns",
+"jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1
+        },
+        {
+            "name": "秋天影视",
+            "key": "NewGrV2",
+            "type": 3,
+            "api": "csp_NewGrV2Amns",
+"jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "NewGrV2"
+        },
+        {
+            "name": "大师兄影视",
+            "key": "AppV7Dsx",
+            "type": 3,
+            "api": "csp_AppV7Amns",
+"jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "AppV7Dsx"
+        },
+        {
+            "name": "爱看采集",
+            "key": "AiBot",
+            "type": 3,
+            "api": "csp_AiBotAmns",
+"jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1
+        },
+        {
+            "name": "星舰影视",
+            "key": "AppV7Fz",
+            "type": 3,
+            "api": "csp_AppV7Amns",
+"jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "AppV7Fz"
+        },
+        {
+            "name": "野狼影视",
+            "key": "AppV7Xy",
+            "type": 3,
+            "api": "csp_AppV7Amns",
+"jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "AppV7Xy"
+        },
+        {
+            "name": "锦绣影视",
+            "key": "AppV7Zjdr",
+            "type": 3,
+            "api": "csp_AppV7Amns",
+"jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "AppV7Zjdr"
+        },
+        {
+            "name": "珍珠影视",
+            "key": "AppV7Xyz",
+            "type": 3,
+            "api": "csp_AppV7Amns",
+"jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "AppV7Xyz"
+        },
+        {
+            "name": "如梦影视",
+            "key": "AppV7Xnm",
+            "type": 3,
+            "api": "csp_AppV7Amns",
+"jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "AppV7Xnm"
+        },
+        {
+            "name": "蓝天影视",
+            "key": "AppV7Mtq",
+            "type": 3,
+            "api": "csp_AppV7Amns",
+"jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "AppV7Mtq"
+        },
+        {
+            "name": "未来影视",
+            "key": "AppV7Llq",
+            "type": 3,
+            "api": "csp_AppV7Amns",
+"jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "AppV7Llq"
+        },
+        {
+            "name": "衔石影视",
+            "key": "AppV7Xsz",
+            "type": 3,
+            "api": "csp_AppV7Amns",
+"jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "AppV7Xsz"
+        },
+        {
+            "name": "星海影视",
+            "key": "AppV7Xhr",
+            "type": 3,
+            "api": "csp_AppV7Amns",
+"jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "AppV7Xhr"
+        },
+        {
+            "name": "厂长影视",
+            "key": "Czzy",
+            "type": 3,
+            "api": "csp_CzzyAmns",
+"jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "Czzy"
+        },
+        {
+            "name": "LBV影视",
+            "key": "Libvio",
+            "type": 3,
+            "api": "csp_LibvioAmns",
+"jar":"https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "Libvio"
+        },
 {"key":"机器人弹幕","name":"🍎备份源机器人","type":3,"api":"csp_Ikanbot","searchable":1,"quickSearch":1,"filterable":1,
 "jar":"http://jar.jsy666.xyz/box/0228.jar;md5;11c25fa40e0b5e7797c51e92ed8d2a54"},
 

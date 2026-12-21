@@ -235,9 +235,9 @@
 },
 {
             "key": "WexAiYueYue",
-            "name": "💥闪电┃秒播💥",
+            "name": "🐮💥闪电┃秒播💥🐮",
             "type": 3,
- "jar":",/jar/n2.jar",
+ "jar":"./jar/n2.jar",
             "api": "csp_WexAiYueYueGuard",
             "searchable": 1,
             "quickSearch": 1,
@@ -245,9 +245,9 @@
         },
 {
             "key": "AppV7 | 大师兄",
-            "name": "💥师兄┃秒播💥",
+            "name": "🐮💥师兄┃秒播💥🐮",
             "type": 3,
-             "jar":",/jar/n2.jar",
+             "jar":"./jar/n2.jar",
             "api": "csp_WexAppV7Guard",
             "searchable": 1,
             "changeable": 0,
@@ -259,9 +259,9 @@
         },
 {
             "key": "WexAiBoBo",
-            "name": "🎇伯伯┃秒播🎇",
+            "name": "🐮🎇伯伯┃秒播🎇🐮",
             "type": 3,
-            "jar":",/jar/n2.jar",
+            "jar":"./jar/n2.jar",
             "api": "csp_WexAiBoBoGuard",
             "searchable": 1,
             "quickSearch": 1,
@@ -285,10 +285,193 @@
       "type": 3,
       "api": "./js/金牌影院_20261107_195010.js"
     }, 
+{
+            "key": "BookYunTing",
+            "name": "🐮🎃‍小云┃听书🎃🐮",
+            "type": 3,
+            "api": "csp_BookYunTingGuard",
+        "jar":"./jar/n2.jar",
+            "searchable": 1,
+            "changeable": 0
+        },{
+            "key": "BookHongGuo",
+            "name": "🐮🎃‍小红┃听书🎃🐮",
+            "type": 3,
+            "api": "csp_BookHongGuoGuard",
+        "jar":"./jar/n2.jar",
+            "searchable": 1,
+            "changeable": 0
+        }, {
+            "key": "BookHeMa",
+            "name": "🐮🎃‍小马┃听书🎃🐮",
+            "type": 3,
+            "api": "csp_BookHeMaGuard",
+        "jar":"./jar/n2.jar",
+            "searchable": 1,
+            "changeable": 0
+        },{
+            "key": "BookAiYueTing",
+            "name": "🐮🎃‍悦庭┃听书🎃🐮",
+            "type": 3,
+            "api": "csp_BookAiYueTingGuard",
+        "jar":"./jar/n2.jar",
+            "searchable": 1,
+            "changeable": 0,
+            "timeout": 120
+        }, {
+            "key": "BookAi23TingShu",
+            "name": "🐮🎃‍爱上┃听书🎃🐮",
+            "type": 3,
+            "api": "csp_BookAi23TingShuGuard",
+        "jar":"./jar/n2.jar",
+            "searchable": 1,
+            "changeable": 0
+        }, 
+{
+            "key": "biliys",
+            "name": "🅱哔哩┃影视🅱",
+            "type": 3,
+            "api": "csp_BiliYsGuard",
+        "jar":"./jar/n2.jar",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1
+        }, {
+            "key": "bilibili",
+            "name": " 🅱‍哔哩┃合集🅱‍",
+            "type": 3,
+            "api": "csp_BiliGuard",
+        "jar":"./jar/n2.jar",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "changeable": 0,
+            "style": {
+                "type": "rect",
+                "ratio": 1.433
+            },
+            "ext": {
+                "json": "https://support-chat.rongcloud.cn/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBYkE9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--47a8ff0e68559a89a9a75b37d09a2b0854dc5a8a/bili001.txt"
+            }
+        }, {
+            "key": "bilixiqu",
+            "name": " 🅱‍哔哩┃戏曲🅱‍",
+            "type": 3,
+            "api": "csp_BiliGuard",
+        "jar":"./jar/n2.jar",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "changeable": 0,
+            "style": {
+                "type": "rect",
+                "ratio": 1.433
+            },
+            "ext": {
+                "json": "https://storage.7x24cc.com/storage-server/presigned/ss1/a6-online-fileupload/newMediaImage/183E562_773_xiqu_20251130182006749newMediaImage.txt"
+            }
+        }, {
+            "key": "biliych",
+            "name": " 🅱‍哔哩┃歌曲🅱‍",
+            "type": 3,
+            "api": "csp_BiliGuard",
+        "jar":"./jar/n2.jar",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "changeable": 0,
+            "style": {
+                "type": "rect",
+                "ratio": 1.433
+            },
+            "ext": {
+                "json": "https://support-chat.rongcloud.cn/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBYkU9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--3083f43a14e6b59f4bfe248478a3a8765b34bfdd/bilisong.txt"
+            }
+        },
+        {
+            "key": "🐮少儿教育",
+            "name": "🐮📚少儿┃教育📚🐮",
+            "type": 3,
+            "api": "csp_BiliGuard",
+        "jar":"./jar/n2.jar",
+            "style": {
+                "type": "rect",
+                "ratio": 1.597
+            },
+            "searchable": 0,
+            "quickSearch": 0,
+            "changeable": 0,
+            "ext": {
+                "json": "https://storage.7x24cc.com/storage-server/presigned/ss1/a6-online-fileupload/newMediaImage/3C3AB7A_773_ertong_20250828171550247newMediaImage.txt"
+            }
+
+        }, {
+            "key": "🐮小学课堂",
+            "name": "🐮📚小学┃课堂📚🐮",
+            "type": 3,
+            "api": "csp_BiliGuard",
+        "jar":"./jar/n2.jar",
+            "style": {
+                "type": "rect",
+                "ratio": 1.597
+            },
+            "searchable": 0,
+            "quickSearch": 0,
+            "changeable": 0,
+            "ext": {
+                "json": "https://storage.7x24cc.com/storage-server/presigned/ss1/a6-online-fileupload/newMediaImage/4A3AA71_773_xiaoxue_20250828171535645newMediaImage.txt"
+            }
+        }, {
+            "key": "🐮初中课堂",
+            "name": "🐮📚初中┃课堂📚🐮",
+            "type": 3,
+            "api": "csp_BiliGuard",
+        "jar":"./jar/n2.jar",
+            "style": {
+                "type": "rect",
+                "ratio": 1.597
+            },
+            "searchable": 0,
+            "quickSearch": 0,
+            "changeable": 0,
+            "ext": {
+                "json": "https://storage.7x24cc.com/storage-server/presigned/ss1/a6-online-fileupload/newMediaImage/19B1839_773_chuzhong_20250828171521929newMediaImage.txt"
+            }
+        }, {
+            "key": "🐮高中教育",
+            "name": "🐮📚高中┃课堂📚🐮",
+            "type": 3,
+            "api": "csp_BiliGuard",
+        "jar":"./jar/n2.jar",
+            "style": {
+                "type": "rect",
+                "ratio": 1.597
+            },
+            "searchable": 0,
+            "quickSearch": 0,
+            "changeable": 0,
+            "ext": {
+                "json": "https://storage.7x24cc.com/storage-server/presigned/ss1/a6-online-fileupload/newMediaImage/345A587_773_gaozhong_20250828171449997newMediaImage.txt"
+            }
+        }, 
 {"key":"有声小说","name":"🎧有声┃小说","type":3,"jar":"./jar/fty2.jar","api":"csp_YueTingGuard","style":{"type":"rect","ratio":1},"searchable":0,"quickSearch":0,"changeable":0},
 {"key":"Bili","name":"🅱哔哔合集┃弹幕","type":3,"jar":"./jar/fty2.jar","api":"csp_BiliGuard","style":{"type":"rect","ratio":1.597},"searchable":1,"quickSearch":0,"changeable":0,"ext":{"json":"https://nos.netease.com/ysf/0075389dca9afadd4614e9713765ff17.txt"}},
 {"key":"Biliych","name":"🅱哔哔演唱会┃弹幕","type":3,"jar":"./jar/fty2.jar","api":"csp_BiliGuard","style":{"type":"rect","ratio":1.597},"searchable":0,"quickSearch":0,"changeable":0,"ext":{"json":"https://nos.netease.com/ysf/6496356286589c68f52c2f99c0c674c7.txt"}},
-{"key":"dr_兔小贝","name":"📚儿童┃启蒙","type":3,"jar":"./jar/fty2.jar","api":"./js/drpy2.min.js","ext":"./js/兔小贝.js","style":{"type":"rect","ratio":1.597},"searchable":0,"quickSearch":0,"changeable":0},
+{
+            "key": "dr_兔小贝",
+            "name": "📚儿童┃启蒙",
+            "type": 3,
+            "jar":"./jar/fty2.jar",
+            "api": "https://ghproxy.net/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/drpy2.min.js",
+            "ext": "https://ghproxy.net/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/%E5%85%94%E5%B0%8F%E8%B4%9D.js",
+            "style": {
+                "type": "rect",
+                "ratio": 1.597
+            },
+            "searchable": 0,
+            "quickSearch": 0,
+            "changeable": 0
+        },
 {"key":"少儿教育","name":"📚少儿┃教育","type":3,"jar":"./jar/fty2.jar","api":"csp_BiliGuard","style":{"type":"rect","ratio":1.597},"searchable":0,"quickSearch":0,"changeable":0,"ext":{"json":"https://nos.netease.com/ysf/89370c8ddf36b5e1beb4d71adb921bda.txt"}},
 {"key":"小学课堂","name":"📚小学┃课堂","type":3,"jar":"./jar/fty2.jar","api":"csp_BiliGuard","style":{"type":"rect","ratio":1.597},"searchable":0,"quickSearch":0,"changeable":0,"ext":{"json":"https://nos.netease.com/ysf/d7a21cf34ede56f5c686ecfba5fc7e3f.txt"}},
 {"key":"初中课堂","name":"📚初中┃课堂","type":3,"jar":"./jar/fty2.jar","api":"csp_BiliGuard","style":{"type":"rect","ratio":1.597},"searchable":0,"quickSearch":0,"changeable":0,"ext":{"json":"https://nos.netease.com/ysf/8f55d520f8d70056695740ef151744a7.txt"}},
@@ -306,7 +489,7 @@
     },
 {
             "key": "ManJuAiHongGuo",
-            "name": "🍉漫短┃小红🍉",
+            "name": "🐮🍉漫短┃小红🍉🐮",
             "type": 3,
             "类型": "短剧",
           "jar":"./jar/n2.jar",
@@ -315,7 +498,7 @@
             "changeable": 0
         }, {
             "key": "ManJuAiHuoLong",
-            "name": "🍉漫剧┃小龙🍉",
+            "name": "🐮🍉漫剧┃小龙🍉🐮",
             "type": 3,
             "类型": "短剧",
           "jar":"./jar/n2.jar",
@@ -324,7 +507,7 @@
             "changeable": 0
         }, {
             "key": "ManJuAiQiMao",
-            "name": "🍉漫剧┃小猫🍉",
+            "name": "🐮🍉漫剧┃小猫🍉🐮",
             "type": 3,
             "类型": "短剧",
           "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
@@ -333,7 +516,7 @@
             "changeable": 0
         }, {
             "key": "ManJuAiXiFan",
-            "name": "🍉漫短┃小喜🍉",
+            "name": "🐮🍉漫短┃小喜🍉🐮",
             "type": 3,
             "类型": "短剧",
           "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
@@ -342,7 +525,7 @@
             "changeable": 0
         }, {
             "key": "ManJuAiHeMa",
-            "name": "🍉漫短┃小马🍉",
+            "name": "🐮🍉漫短┃小马🍉🐮",
             "type": 3,
             "类型": "短剧",
           "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
@@ -351,7 +534,7 @@
             "changeable": 0
         }, {
             "key": "DuanJuAiHaoKan",
-            "name": "🍉短剧┃好看🍉",
+            "name": "🐮🍉短剧┃好看🍉🐮",
             "type": 3,
             "类型": "短剧",
           "jar":"./jar/n2.jar",
@@ -360,7 +543,7 @@
             "changeable": 0
         }, {
             "key": "DuanJuAiQiMiao",
-            "name": "🍉短剧┃小猫🍉",
+            "name": "🐮🍉短剧┃小猫🍉🐮",
             "type": 3,
             "类型": "短剧",
           "jar":"./jar/n2.jar",
@@ -369,7 +552,7 @@
             "changeable": 0
         }, {
             "key": "DuanJuAiXingYa",
-            "name": "🍉短剧┃星星🍉",
+            "name": "🐮🍉短剧┃星星🍉🐮",
             "type": 3,
             "类型": "短剧",
           "jar":"./jar/n2.jar",
@@ -378,7 +561,7 @@
             "changeable": 0
         }, {
             "key": "DuanJuAiWeiGuan",
-            "name": "🍉短剧┃小薇🍉",
+            "name": "🐮🍉短剧┃小薇🍉🐮",
             "type": 3,
             "类型": "短剧",
           "jar":"./jar/n2.jar",

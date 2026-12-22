@@ -167,7 +167,7 @@
 }
 },
 //https://qist.wyfc.qzz.io/jsm.json
-{"key":"喜马拉雅2","name":"🍊喜马拉雅","type":3,"jar":"./jar/xmly.jar","api":"https://ghfast.top/https://raw.githubusercontent.com/daiweicuhn521/waynfifdwj/refs/heads/main/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85.py","genre":"shortdrama"},
+{"key":"喜马拉雅2","name":"🍊喜马拉雅","type":3,"api":"./py/喜马拉雅.py"},
 
 {"key": "爱听音乐","name": "🍊爱听 • 音乐","type": 3,"searchable": 0,"quickSearch": 0,"changeable": 0,"api": "https://gitee.com/xiaobainiubi666/vip/raw/main/xsa/py/爱听音乐.py"},
 {"key":"墨澜音乐","name":"🍊墨澜• 音乐","type":3,"api":"./py/墨澜音乐.py","genre":"shortdrama"},

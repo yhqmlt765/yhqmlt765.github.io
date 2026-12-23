@@ -510,7 +510,7 @@
             "name": "🐮🍉漫剧┃小猫🍉🐮",
             "type": 3,
             "类型": "短剧",
-          "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+          "jar":"./jar/n2.jar",
             "api": "csp_ManJuAiQiMaoGuard",
             "searchable": 1,
             "changeable": 0
@@ -519,7 +519,7 @@
             "name": "🐮🍉漫短┃小喜🍉🐮",
             "type": 3,
             "类型": "短剧",
-          "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+          "jar":"./jar/n2.jar",
             "api": "csp_ManJuAiXiFanGuard",
             "searchable": 1,
             "changeable": 0
@@ -528,7 +528,7 @@
             "name": "🐮🍉漫短┃小马🍉🐮",
             "type": 3,
             "类型": "短剧",
-          "jar":"http://oss4liview.moji.com/thd_file/2026/12/08/a716c5fba0a7500748630f33d94419f7.jpg",
+          "jar":"./jar/n2.jar",
             "api": "csp_ManJuAiHeMaGuard",
             "searchable": 1,
             "changeable": 0

@@ -1346,6 +1346,7 @@
 {"key": "爱听音乐2","name": "🍊爱听 • 音乐2","type": 3,"searchable": 0,"quickSearch": 0,"changeable": 0,"api": "./py/爱听音乐.py"},
 {"key":"墨澜音乐","name":"🍊墨澜• 音乐","type":3,"api":"./py/墨澜音乐.py","genre":"shortdrama"},
 {"key":"汽水音乐","name":"🍊汽水• 音乐","type":3,"api":"./py/汽水音乐.py","genre":"shortdrama"},
+{"key": "聚合大全-音乐","name":"聚合大全-音乐","type": 3,"api": "./py/聚合大全-音乐.py","searchable": 1,"quickSearch": 1,"filterable": 0,"changeable": 1},
 {"key":"可可影视","name":"🍊里黄┃可可影视","type":3,"api":"https://wp.kayyw.com/f/77NWsl/可可影视.py","searchable":1,"quickSearch":1,"filterable":0},
 {"key":"migu","name":"🍊里黄┃咪咕视频","type":3,"api":"./py/migu.py","searchable":1,"quickSearch":1,"filterable":0},
 {"key":"hstv","name":"🍊里黄┃华数TV","type":3,"api":"./py/华数TV.py","ext":"","category":"综合","searchable":1},

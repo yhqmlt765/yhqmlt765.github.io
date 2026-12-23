@@ -9,6 +9,7 @@
 {"url":"https://glacat.com/cy-api","name":"【初忆影视】"},
 {"url":"https://toolspivot.com/zh/url-shortener/cy_api","name":"【初忆影视2】"},
 {"url":"http://lg.cmvip.cn/output/api.json","name":"【龙哥网络】"},
+{"url":"https://cmvip.cn/p/inte","name":"【龙哥网络2】"},
 {"url":"http://www.饭太硬.cc/tv","name":"【饭太硬影视1】"},
 {"url":"http://www.饭太硬.art/tv","name":"【饭太硬影视2】"},
 {"url":"http://fty.888484.xyz/tv","name":"【饭太硬影视3】"},

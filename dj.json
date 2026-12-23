@@ -159,6 +159,7 @@
 {"key": "爱听音乐","name": "🍊爱听 • 音乐","type": 3,"searchable": 0,"quickSearch": 0,"changeable": 0,"api": "./py/爱听音乐.py"},
 {"key":"墨澜音乐","name":"🍊墨澜• 音乐","type":3,"api":"./py/墨澜音乐.py","genre":"shortdrama"},
 {"key":"汽水音乐","name":"🍊汽水• 音乐","type":3,"api":"./py/汽水音乐.py","genre":"shortdrama"},
+{"key": "聚合大全-音乐","name":"聚合大全-音乐","type": 3,"api": "./py/聚合大全-音乐.py","searchable": 1,"quickSearch": 1,"filterable": 0,"changeable": 1},
 {"key":"cy_央视频","name":"🍊里黄┃央视频","type":3,"api":"./py/央视频.py","group":"播放","searchable":1,"quickSearch":1,"filterable":1},
 {"key":"cy_cctv","name":"初忆┃央卫视频","type":3,"api":"https://www.gitlink.org.cn/attachments/entries/get_file?download_url=https://www.gitlink.org.cn/api/cykj/cy/raw/cctv.py?ref=master","group":"直播",
 "searchable":1,"quickSearch":1,"filterable":1},

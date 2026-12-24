@@ -1,6 +1,6 @@
 //初忆本地包
 {
-"spider":"https://www.gitlink.org.cn/attachments/entries/get_file?download_url=https://www.gitlink.org.cn/api/cykj/cy/raw/spider.jar?ref=master;md5;94bd471182fa33c451964caec9e89b30",
+"spider":"./jar/spider.jar;md5;48c01f41f2295c2fae7ce86df4d5bd68",
 "logo":"https://q1.qlogo.cn/g?b=qq&nk=1838555724&s=640",
 "sites":[
 

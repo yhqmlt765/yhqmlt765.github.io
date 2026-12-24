@@ -239,8 +239,7 @@
             "type": 3,
  "jar":"./jar/n2.jar",
             "api": "csp_WexAiYueYueGuard",
-            "searchable": 1,
-            "quickSearch": 1,
+           "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 0
         },
 {
@@ -249,7 +248,7 @@
             "type": 3,
              "jar":"./jar/n2.jar",
             "api": "csp_WexAppV7Guard",
-            "searchable": 1,
+            "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 0,
             "ext": {
                 "config": "AppV7Dsx",
@@ -263,13 +262,12 @@
             "type": 3,
             "jar":"./jar/n2.jar",
             "api": "csp_WexAiBoBoGuard",
-            "searchable": 1,
-            "quickSearch": 1,
+           "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 0
         },
        
    // https://qist.wyfc.qzz.io/jsm.json
-{"key": "热播影视","name": "🍊热播 • APP","type": 3,"jar":"./jar/app.jar","api": "csp_AppRJ","searchable": 1,"quickSearch": 1,"filterable": 0,"ext": {"url": "http://v.rbotv.cn"}},
+{"key": "热播影视","name": "🍊热播 • APP","type": 3,"jar":"./jar/app.jar","api": "csp_AppRJ","searchable": 1,"quickSearch": 1,"filterable": 1,"ext": {"url": "http://v.rbotv.cn"}},
 {"key": "咕噜","name": "🍊咕噜 • APP","type": 3,"jar":"./jar/app.jar","api": "csp_Gulu","searchable": 1,"quickSearch": 1,"filterable": 1},
 {"key": "布布","name": "🍊布布 • APP","type": 3,"jar":"./jar/app.jar","api": "csp_YunDuo","searchable": 1,"quickSearch": 1,"filterable": 1,"ext": {"host": "https://323433ssdfd.top","finger": "WF-2c064bc5b3400788f31b848849bc3a60f835423ba2dfe69d7ea93974c216e4f2","aid": "com.web.player","sk": "WEB-50a8e9c84a1dc05669a692ded99a2dac46527229e607a7be15db88dbc59059d1","client": "8f3d2a1c7b6e5d4c9a0b1f2e3d4c5b6a","sign": "ddtvf65f3a83d6d9ad6f"}},
  {"key": "韩圈","name": "🍊韩圈 • APP","type": 3,"jar":"./jar/app.jar","api": "csp_Hxq","searchable": 1,"quickSearch": 1,"filterable": 1},
@@ -291,7 +289,7 @@
             "type": 3,
             "api": "csp_BookYunTingGuard",
         "jar":"./jar/n2.jar",
-            "searchable": 1,
+           "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 0
         },{
             "key": "BookHongGuo",
@@ -299,7 +297,7 @@
             "type": 3,
             "api": "csp_BookHongGuoGuard",
         "jar":"./jar/n2.jar",
-            "searchable": 1,
+           "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 0
         }, {
             "key": "BookHeMa",
@@ -307,7 +305,7 @@
             "type": 3,
             "api": "csp_BookHeMaGuard",
         "jar":"./jar/n2.jar",
-            "searchable": 1,
+            "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 0
         },{
             "key": "BookAiYueTing",
@@ -315,7 +313,7 @@
             "type": 3,
             "api": "csp_BookAiYueTingGuard",
         "jar":"./jar/n2.jar",
-            "searchable": 1,
+           "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 0,
             "timeout": 120
         }, {
@@ -324,7 +322,7 @@
             "type": 3,
             "api": "csp_BookAi23TingShuGuard",
         "jar":"./jar/n2.jar",
-            "searchable": 1,
+            "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 0
         }, 
 {
@@ -494,7 +492,7 @@
             "类型": "短剧",
           "jar":"./jar/n2.jar",
             "api": "csp_ManJuAiHongGuoGuard",
-            "searchable": 1,
+            "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 0
         }, {
             "key": "ManJuAiHuoLong",
@@ -503,7 +501,7 @@
             "类型": "短剧",
           "jar":"./jar/n2.jar",
             "api": "csp_ManJuAiHuoLongGuard",
-            "searchable": 1,
+           "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 0
         }, {
             "key": "ManJuAiQiMao",
@@ -512,7 +510,7 @@
             "类型": "短剧",
           "jar":"./jar/n2.jar",
             "api": "csp_ManJuAiQiMaoGuard",
-            "searchable": 1,
+            "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 0
         }, {
             "key": "ManJuAiXiFan",
@@ -521,7 +519,7 @@
             "类型": "短剧",
           "jar":"./jar/n2.jar",
             "api": "csp_ManJuAiXiFanGuard",
-            "searchable": 1,
+            "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 0
         }, {
             "key": "ManJuAiHeMa",
@@ -530,7 +528,7 @@
             "类型": "短剧",
           "jar":"./jar/n2.jar",
             "api": "csp_ManJuAiHeMaGuard",
-            "searchable": 1,
+            "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 0
         }, {
             "key": "DuanJuAiHaoKan",
@@ -539,7 +537,7 @@
             "类型": "短剧",
           "jar":"./jar/n2.jar",
             "api": "csp_DuanJuAiHaoKanGuard",
-            "searchable": 1,
+            "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 0
         }, {
             "key": "DuanJuAiQiMiao",
@@ -548,7 +546,7 @@
             "类型": "短剧",
           "jar":"./jar/n2.jar",
             "api": "csp_DuanJuAiQiMiaoGuard",
-            "searchable": 1,
+            "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 0
         }, {
             "key": "DuanJuAiXingYa",
@@ -557,7 +555,7 @@
             "类型": "短剧",
           "jar":"./jar/n2.jar",
             "api": "csp_DuanJuAiXingYaGuard",
-            "searchable": 1,
+            "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 0
         }, {
             "key": "DuanJuAiWeiGuan",
@@ -566,7 +564,7 @@
             "类型": "短剧",
           "jar":"./jar/n2.jar",
             "api": "csp_DuanJuAiWeiGuanGuard",
-            "searchable": 1,
+           "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 0
         },
         {
@@ -574,8 +572,7 @@
             "key": "HHkk",
             "type": 3,
             "api": "csp_HHkkAmns",
-            "searchable": 0,
-            "quickSearch": 0,
+           "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 1,
             "genre": "shortdrama"
         },
@@ -584,8 +581,7 @@
             "key": "Hema",
             "type": 3,
             "api": "csp_HemaAmns",
-            "searchable": 1,
-            "quickSearch": 1,
+         "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 1,
             "genre": "shortdrama"
         },
@@ -594,8 +590,7 @@
             "key": "Bddj",
             "type": 3,
             "api": "csp_BddjAmns",
-            "searchable": 1,
-            "quickSearch": 1,
+            "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 1,
             "genre": "shortdrama"
         },
@@ -604,8 +599,7 @@
             "key": "Wgdj",
             "type": 3,
             "api": "csp_WgdjAmns",
-            "searchable": 1,
-            "quickSearch": 1,
+          "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 1,
             "genre": "shortdrama"
         },
@@ -614,8 +608,7 @@
             "key": "Qmdj",
             "type": 3,
             "api": "csp_QmdjAmns",
-            "searchable": 1,
-            "quickSearch": 1,
+          "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 1,
             "genre": "shortdrama"
         },
@@ -624,8 +617,7 @@
             "key": "Xydj",
             "type": 3,
             "api": "csp_XydjAmns",
-            "searchable": 1,
-            "quickSearch": 1,
+        "searchable": 1,"quickSearch": 1,"filterable": 1,
             "changeable": 1,
             "genre": "shortdrama"
         }

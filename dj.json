@@ -11,6 +11,10 @@
 "type":3,
 "jar":"./jar/wmz.jar",
 "api":"https://gh-proxy.com/https://raw.githubusercontent.com/tushen6/James/refs/heads/main/py/hgtv.py",
+"searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "changeable": 1,
 "genre":"shortdrama"
 },
 // https://6758.kstore.space/1.json
@@ -19,6 +23,10 @@
 "name":"🍊红果🍊短剧🍊2",
 "type":3,
 "api":"https://6758.kstore.space/lib/红果短剧.py",
+"searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "changeable": 1,
 "genre":"shortdrama"
 },
 {
@@ -26,9 +34,10 @@
 "name":"🍊红果•漫短🍎3",
 "type":3,
 "api":"csp_XYQHiker",
-"searchable":1,
-"quickSearch":1,
-"filterable":1,
+"searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "changeable": 1,
 "ext":"https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQHiker/%E7%9F%AD%E5%89%A7%E4%BA%94%E4%BA%94.json",
 "jar":"https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar"
 },
@@ -36,10 +45,10 @@
 "key":"红果短剧4",
 "name":"🍊红果•短剧🍎4",
 "type":3,
-"searchable":1,
-"quickSearch":1,
-"changeable":0,
-"timeout":60,
+"searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "changeable": 1,
 "api":"https://cnb.cool/xbvip666/vip/-/git/raw/main/xsa/py/红果短剧.py"
 },
 
@@ -48,6 +57,10 @@
 "name":"🍊红果丨短剧5",
 "type":3,
 "api":"./py/红果tv.py",
+"searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "changeable": 1,
 "genre":"shortdrama"
 },
 {
@@ -55,6 +68,10 @@
 "name":"🍊红果丨短剧6",
 "type":3,
 "api":"./py/红果短剧3.py",
+"searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "changeable": 1,
 "genre":"shortdrama"
 },
 // https://cnb.cool/xbvip666/vip/-/git/raw/main/xsa/py/红果短剧.py
@@ -63,6 +80,10 @@
 "name":"🍊红果丨短剧（合集）",
 "type":3,
 "api":"./py/红果短剧2.py",
+"searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "changeable": 1,
 "genre":"shortdrama"
 },
 //https://ghfast.top/https://raw.githubusercontent.com/daiweicuhn521/waynfifdwj/refs/heads/main/waynfifdwj.json
@@ -72,6 +93,10 @@
 "name":"短剧聚合",
 "type":3,
 "api":"https://wp.kayyw.com/f/64LkhM/短剧聚合.py",
+"searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "changeable": 1,
 "genre":"shortdrama"
 },
 {
@@ -111,8 +136,8 @@
 "jar":"./jar/fty.jar",
 "api":"csp_TingTingyou",
 "searchable":1,
-"quickSearch":0,
-"changeable":0,
+"quickSearch":1,
+"changeable":1,"filterable": 1,
 "style":{
 "type":"list"
 }
@@ -122,6 +147,10 @@
 "name":"🍊世界•听书",
 "type":3,
 "api":"./py/世界听书.py",
+"searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "changeable": 1,
 "style":{
 "type":"list"
 }
@@ -133,8 +162,8 @@
 "jar":"./jar/fty.jar",
 "api":"csp_TingJinxia",
 "searchable":1,
-"quickSearch":0,
-"changeable":0,
+"quickSearch":1,
+"changeable":1,"filterable": 1,
 "ext":"https://m.ting15.com",
 "style":{
 "type":"list"
@@ -147,19 +176,19 @@
 "jar":"./jar/fty.jar",
 "api":"csp_TingBokan",
 "searchable":1,
-"quickSearch":0,
-"changeable":0,
+"quickSearch":1,
+"changeable":1,"filterable": 1,
 "style":{
 "type":"list"
 }
 },
 //https://qist.wyfc.qzz.io/jsm.json
-{"key":"喜马拉雅2","name":"🍊喜马拉雅","type":3,"api":"./py/喜马拉雅.py"},
+{"key":"喜马拉雅2","name":"🍊喜马拉雅","type":3,"api":"./py/喜马拉雅.py","searchable": 1,"quickSearch": 1,"changeable": 1,"filterable": 1},
 
-{"key": "爱听音乐","name": "🍊爱听 • 音乐","type": 3,"searchable": 0,"quickSearch": 0,"changeable": 0,"api": "./py/爱听音乐.py"},
-{"key":"墨澜音乐","name":"🍊墨澜• 音乐","type":3,"api":"./py/墨澜音乐.py","genre":"shortdrama"},
-{"key":"汽水音乐","name":"🍊汽水• 音乐","type":3,"api":"./py/汽水音乐.py","genre":"shortdrama"},
-{"key": "聚合大全-音乐","name":"聚合大全-音乐","type": 3,"api": "./py/聚合大全-音乐.py","searchable": 1,"quickSearch": 1,"filterable": 0,"changeable": 1},
+{"key": "爱听音乐","name": "🍊爱听 • 音乐","type": 3,"searchable": 1,"quickSearch": 1,"changeable": 1,"api": "./py/爱听音乐.py"},
+{"key":"墨澜音乐","name":"🍊墨澜• 音乐","type":3,"api":"./py/墨澜音乐.py","searchable": 1,"quickSearch": 1,"changeable": 1,"filterable": 1},
+{"key":"汽水音乐","name":"🍊汽水• 音乐","type":3,"api":"./py/汽水音乐.py","searchable": 1,"quickSearch": 1,"changeable": 1,"filterable": 1},
+{"key": "聚合大全-音乐","name":"聚合大全-音乐","type": 3,"api": "./py/聚合大全-音乐.py","searchable": 1,"quickSearch": 1,"filterable": 1,"changeable": 1},
 {"key":"cy_央视频","name":"🍊里黄┃央视频","type":3,"api":"./py/央视频.py","group":"播放","searchable":1,"quickSearch":1,"filterable":1},
 {"key":"cy_cctv","name":"初忆┃央卫视频","type":3,"api":"https://www.gitlink.org.cn/attachments/entries/get_file?download_url=https://www.gitlink.org.cn/api/cykj/cy/raw/cctv.py?ref=master","group":"直播",
 "searchable":1,"quickSearch":1,"filterable":1},

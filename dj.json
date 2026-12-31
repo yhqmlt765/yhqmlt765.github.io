@@ -1,10 +1,55 @@
 //初忆本地包
 {
-"spider":"./jar/spider.jar;md5;48c01f41f2295c2fae7ce86df4d5bd68",
+"spider":"https://cnb.cool/cineyore/tvbox/-/git/raw/main/jars/spider.jar;md5;48c01f41f2295c2fae7ce86df4d5bd68",
 "logo":"https://q1.qlogo.cn/g?b=qq&nk=1838555724&s=640",
 "sites":[
 
+{
+"key":"红果短剧10",
+"name":"🍊红果丨短剧10",
+"type":3,
+"api":"./py/红果🔥短剧.py",
+"searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "changeable": 1,
+"genre":"shortdrama"
+},
+{
+"key":"红果短剧11",
+"name":"🍊红果丨短剧11",
+"type":3,
+"api":"./py/hongguo.py",
+"searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "changeable": 1,
+"genre":"shortdrama"
+},
+{
+"key":"红果短剧12",
+"name":"🍊红果丨短剧12",
+"type":3,
+"api":"./py/红果短剧 (30).py",
+"searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "changeable": 1,
+"genre":"shortdrama"
+},
+{
+"key":"红果短剧13",
+"name":"🍊红果丨短剧13",
+"type":3,
+"api":"./py/红果短剧 (29).py",
+"searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "changeable": 1,
+"genre":"shortdrama"
+},
 //https://gh-proxy.com/https://raw.githubusercontent.com/tushen6/James/refs/heads/main/py/hgtv.py
+
 {
 "key":"红果短剧1",
 "name":"🍊红果丨短剧1",
